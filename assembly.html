@@ -135,13 +135,13 @@
 <div class="nfy-topbar"><a class="nfy-brand" href="index.html">Notifyi</a><nav class="tabs"><a class="tab" href="index.html">3D 모델</a><a class="tab" href="print.html">출력 도면</a><a class="tab on" href="assembly.html">조립 설명서</a><a class="tab" href="research.html">연구 · 논문</a><button type="button" class="tab info" data-open="infoOverlay">기준 부품 · 전원 안내</button></nav><div class="nfy-right"></div></div>
 <div id="asm">
   <aside id="asmSide">
-    <div class="sthd"><span id="snum" class="snum">★</span><div><p id="skick" class="kick">Notifyi M11e · 조립 설명서</p><h1 id="stitle">불러오는 중…</h1></div></div>
+    <div class="sthd"><span id="snum" class="snum">★</span><div><p id="skick" class="kick">Notifyi M12 · 조립 설명서</p><h1 id="stitle">불러오는 중…</h1></div></div>
     <p id="stext" class="stext"></p>
     <section id="cconn" class="callout conn" hidden><p class="cap">이번 단계에 꽂는 곳</p><div id="sconn"></div></section>
     <section id="cparts" class="callout" hidden><p class="cap">이번 단계 부품</p><div id="sparts" class="grid"></div></section>
     <section id="chw" class="callout hwc" hidden><p class="cap">나사 · 인서트 · 소모품</p><div id="shw" class="grid"></div></section>
     <ul id="snotes" class="notes"></ul>
-    <p class="foot">CAD(mech_M11e_parts) 조립체에서 그대로 만든 순서와 부품입니다. 실물로 조립 · 체결 · 배선해 본 적은 아직 없습니다. 나사 그림은 서로의 크기 비례이고 실제 크기는 아닙니다. 3D의 나사 · 커넥터 · 배터리는 실제 크기와 모양(데이터시트 · 제품 사진 기준)으로 그린 것입니다.<br>드래그: 돌리기 · 휠: 확대 · 키보드 ← →: 이전 / 다음 단계</p>
+    <p class="foot">CAD(mech_M12_kit) 조립체에서 그대로 만든 순서와 부품입니다. '책상 위에서' 단계의 묶음은 로봇 오른쪽 책상 위에 따로 보이고, 로봇에 올리는 단계에서 제자리로 날아갑니다. 실물로 조립 · 체결 · 배선해 본 적은 아직 없습니다. 나사 그림은 서로의 크기 비례이고 실제 크기는 아닙니다. 3D의 나사 · 커넥터 · 배터리는 실제 크기와 모양(데이터시트 · 제품 사진 기준)으로 그린 것입니다.<br>드래그: 돌리기 · 휠: 확대 · 키보드 ← →: 이전 / 다음 단계</p>
   </aside>
   <main id="asmView">
     <div id="bignum" class="bignum"></div>
@@ -156,6 +156,15 @@
 <div id="infoOverlay" class="overlay" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
     <div class="sheet-hd"><h2 id="infoTitle">기준 부품 · 전원 안내</h2><button type="button" class="close" data-close="infoOverlay" aria-label="닫기">✕</button></div>
+    <h3>M12 (2026-12-08) — 받은 키트와 가진 부품만으로, 배선 먼저, 모터 허브 캡</h3>
+    <ul>
+      <li><b>쓰는 것</b>: 디바이스마트 키트(나사 · 육각 렌치 · PH0 드라이버 · 실리콘 고무발 · 벨크로 타이 · 열수축 튜브 · LB-012 · 점퍼 · OV9726 카메라 · USB 연장 · 업앵글 어댑터)와 이미 가진 2XL430 4개 + X3P 케이블, OpenCR, <b>Raspberry Pi 3 B+</b>, Waveshare 1.9인치, 12 V 어댑터, 충전기. <b>접착제 · 납땜 · 테이프 · 케이블 타이 · 스탠드오프 없음</b>.</li>
+      <li><b>구멍 두 종류</b>: 통과 구멍은 나사가 쑥 들어가는 것이 맞습니다(나사는 서보 · 보드의 금속 나사산에 물림). <b>파일럿 구멍</b>(나사가 플라스틱을 깎으며 들어감)은 M11에서 너무 커서 M2 1.7 → <b>1.4</b>, M2.5 2.2 → <b>1.9</b>, M3 2.7 → <b>2.4</b>로 줄였습니다. 임시값이라 <b>파일럿 게이지(P0k)</b>를 먼저 뽑아 키트 나사로 시험합니다.</li>
+      <li><b>없는 부품 대신</b>: 황동 스탠드오프 → 출력 Pi 기둥 4개, 스모크 아크릴 + 마스크 + 폼 → 출력 얼굴 판(렌즈 통 일체), 접착한 안테나 → 한 몸 안테나를 윗판 밑에서 M2 × 6 하나로, 케이블 타이 → 눌러 끼우는 클립과 벨크로 조각.</li>
+      <li><b>모터 허브 캡</b>: 요크 다리의 힌지 나사 3개 밑에 0.8 mm 받침을 깔아 나사로 고정하고, 덮개는 귀처럼 90° 돌려 끼웁니다. 나사 머리가 안 보이고, 당겨도 빠지지 않습니다(압입 · 접착 없음). 받침 두께만큼 나사가 혼에 덜 들어갑니다(약 2.1 mm).</li>
+      <li><b>배선 먼저</b>: 커넥터는 덮이기 전에 꽂습니다 — OpenCR 4곳을 먼저, Pi는 책상 위에서 다 꽂고 데크 밑에, 서보 P2 · P3 · P4는 책상 위에서 X3P 두 개를 꽂고 요크에. 손가락 통로 검사(단순 모형)로 M11e 순서 12/20 → <b>M12 순서 20/20</b>.</li>
+      <li><b>확인 안 된 것</b>: 실물 출력 · 조립 · 배선은 아직 없습니다. Pi 5 V 전원 리드와 OpenCR↔Pi USB 케이블(90°)은 키트에 없습니다. 점퍼 · 카메라 케이블 길이, 고무발 접착면은 실물 확인이 필요합니다.</li>
+    </ul>
     <h3>M11e (2026-11-17 · 11-18) — 디바이스마트 부품으로, 모든 부품을 나사로, 지지대 없이</h3>
     <ul>
       <li><b>11-18 · 부품이 정말 붙는지, 산 나사만으로</b>: 모든 부품을 완성 자세에서 여섯 방향으로 밀어 보는 검사(check_retention.py)로 다시 확인했습니다. <b>피벗 캡은 없앴습니다</b>(압입 캡은 빠지고, 나사로 잡은 캡은 나사가 보여서) — 요크의 허브는 서보 혼 둘레의 M2 × 6 네 개가 보이는 원형 그대로이고, 받침 팔의 패드도 같은 모양입니다. <b>귀는 나사 없이 돌려 끼웁니다</b>(귀 뒤 돌기 2개 → 패드 구멍의 홈, 90° 돌림). 카메라 보드는 디스플레이와 같은 <b>M2 × 3</b>, 받침 판 → 팔은 M2 × 6, 앞 패널은 외피 공기 구멍에 M2.5 × 6 — <b>모두 11-13에 산 나사 수량 안</b>입니다. 남은 접착은 안테나 막대 · 잎뿐입니다.</li>
@@ -264,6 +273,6 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.overlay').forEach(o => { o.hidden = true; }); });
 </script>
-<script type="module" src="./src/assembly.js?v=asm-20261117m11e"></script>
+<script type="module" src="./src/assembly.js?v=asm-20261208m12k"></script>
 </body>
 </html>

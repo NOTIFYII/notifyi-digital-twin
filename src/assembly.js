@@ -1,4 +1,5 @@
-// 조립 설명서 (assembly guide), LEGO-book style, on the site's newest CAD assembly (mech_M11e_parts since 2026-11-17: the Devicemart camera, the display joint's keeper, the LB-012 straight into the OpenCR; before it mech_M11d_wired) (the same meshes and joint frames as the 3D
+// 조립 설명서 (assembly guide), LEGO-book style, on the site's newest CAD assembly (mech_M12_kit since 2026-12-08: only the Devicemart
+// kit + owned parts, wiring-first order with desk sub-assemblies ("unit" / "join"), hub caps; before: mech_M11e_parts since 2026-11-17: the Devicemart camera, the display joint's keeper, the LB-012 straight into the OpenCR; before it mech_M11d_wired) (the same meshes and joint frames as the 3D
 // tab, home pose). Each step adds the visuals scripts/make_assembly_steps.py lists: they fly in along an arrow from where they
 // come from, the callout shows the parts (rendered from the same meshes) and the screws / inserts with their counts.
 import * as THREE from 'three';
@@ -35,6 +36,7 @@ floor.rotation.x = -Math.PI / 2; floor.position.y = -0.0005; scene.add(floor);
 const cad = new THREE.Group(); cad.rotation.x = -Math.PI / 2; cad.scale.setScalar(0.001); scene.add(cad);
 const toWorld = v => cad.localToWorld(v.clone());
 
+let unitOf = {}, joinAt = {}, joinInto = {}, unitFirst = {}, deskOff = {};   // mech_M12_kit: sub-assemblies built on the desk beside the robot
 let STEPS = [], items = {}, stepOf = {}, hideAt = {}, xray = false, cur = -1, anim = null, arrows = [], tween = null, fe = null, faceTex = null, faceMesh = null;
 const edgeMat = new THREE.LineBasicMaterial({ color: 0x2b3038, transparent: true, opacity: 0.38 });
 const edgeCache = new Map();
@@ -119,15 +121,52 @@ function hwIcon(h) {
   return '<svg viewBox="0 0 26 26" width="26" height="26"><rect x="3" y="5" width="20" height="16" rx="3" fill="#e6edf5" stroke="#6b7a8c"/><path d="M7 13h12" stroke="#6b7a8c"/></svg>';
 }
 
+// ---------------------------------------------------------------- desk units (mech_M12_kit, 2026-12-08)
+// A step with "unit": u builds part of the robot on the desk (the Pi with all its plugs, P2 with both X3P, ...); a later step with
+// "join": [u] puts it on. Until then that unit's parts stand beside the robot (+X), on the desk, in their own assembled layout.
+function unitsFromSteps() {
+  STEPS.forEach((s, k) => {
+    if (s.unit) { for (const n of s.add) unitOf[n] = s.unit; if (unitFirst[s.unit] === undefined) unitFirst[s.unit] = k; }
+    for (const u of s.join || []) if (joinAt[u] === undefined) { joinAt[u] = k; joinInto[u] = s.unit || 'main'; }
+  });
+}
+function deskRoot(u, k) {                                // the outermost unit still on the desk at step k (null: on the robot)
+  for (let g = 0; u && u !== 'main' && g < 8; g++) {
+    if (!(joinAt[u] <= k)) return u;
+    u = joinInto[u];
+  }
+  return null;
+}
+function deskOffsets(k) {
+  const off = {};
+  if (k < 0 || !STEPS[k] || STEPS[k].cover || STEPS[k].finale) return off;
+  const groups = new Map(), robot = new THREE.Box3();
+  for (const [n, it] of Object.entries(items)) {
+    if ((stepOf[n] ?? 999) > k || it.box.isEmpty()) continue;
+    const r = deskRoot(unitOf[n], k);
+    if (!r) { robot.union(it.box); continue; }
+    if (!groups.has(r)) groups.set(r, { names: [], box: new THREE.Box3() });
+    const g = groups.get(r); g.names.push(n); g.box.union(it.box);
+  }
+  let x = robot.isEmpty() ? 0 : robot.max.x + 45;
+  for (const [, g] of [...groups.entries()].sort((a, b) => (unitFirst[a[0]] ?? 0) - (unitFirst[b[0]] ?? 0))) {
+    const v = new THREE.Vector3(x - g.box.min.x, 0, -g.box.min.z);
+    for (const n of g.names) off[n] = v;
+    x += g.box.max.x - g.box.min.x + 30;
+  }
+  return off;
+}
+const boxOf = n => (deskOff[n] ? items[n].box.clone().translate(deskOff[n]) : items[n].box);
+
 // ---------------------------------------------------------------- one step
 function framing(names, all, off, whole) {
   const b = new THREE.Box3();
   for (const n of names) if (items[n]) {
-    b.union(items[n].box);
-    if (off && off[n]) b.union(items[n].box.clone().translate(off[n]));    // keep where it comes from (the arrow) in view
+    b.union(boxOf(n));
+    if (off && off[n]) b.union(boxOf(n).clone().translate(off[n]));    // keep where it comes from (the arrow) in view
   }
   const ctx = new THREE.Box3();
-  for (const n of all) if (items[n]) ctx.union(items[n].box);
+  for (const n of all) if (items[n]) ctx.union(boxOf(n));
   if (b.isEmpty()) b.copy(ctx);
   const c = b.getCenter(new THREE.Vector3()), r = b.getSize(new THREE.Vector3()).length() / 2, rc = ctx.getSize(new THREE.Vector3()).length() / 2;
   return { c, r: whole ? r * 1.12 : Math.max(r * 1.3, rc * 0.34, 42) };
@@ -147,7 +186,7 @@ const isScrew = n => n.startsWith('screw ');
 function offsets(st) {
   const names = st.add.filter(n => items[n]);
   const ctr = new THREE.Vector3(); let k = 0;
-  for (const n of names) if (!isScrew(n)) { ctr.add(items[n].box.getCenter(new THREE.Vector3())); k++; }
+  for (const n of names) if (!isScrew(n)) { ctr.add(boxOf(n).getCenter(new THREE.Vector3())); k++; }
   if (k) ctr.multiplyScalar(1 / k);
   const out = {};
   for (const n of names) {
@@ -157,7 +196,7 @@ function offsets(st) {
     }
     const d = st.radial && st.radial[n];
     if (d) {                                             // straight out sideways from the step's centre
-      const c = items[n].box.getCenter(new THREE.Vector3()).sub(ctr); c.z = 0; c.y = 0;
+      const c = boxOf(n).getCenter(new THREE.Vector3()).sub(ctr); c.z = 0; c.y = 0;
       out[n] = c.lengthSq() > 1e-6 ? c.normalize().multiplyScalar(d) : new THREE.Vector3(...st.from);
     } else out[n] = new THREE.Vector3(...st.from);
   }
@@ -170,7 +209,7 @@ function drawArrows(off) {
     if (isScrew(n)) continue;
     const key = o.toArray().map(v => v.toFixed(0)).join(',');
     if (!groups.has(key)) groups.set(key, { o, box: new THREE.Box3() });
-    groups.get(key).box.union(items[n].box);
+    groups.get(key).box.union(boxOf(n));
   }
   for (const { o, box } of groups.values()) {
     const end = box.getCenter(new THREE.Vector3()), len = o.length();
@@ -181,12 +220,14 @@ function drawArrows(off) {
   }
 }
 function setVisible(k) {
+  deskOff = deskOffsets(k);
   for (const [n, it] of Object.entries(items)) {
     const s = stepOf[n] ?? 999, gone = hideAt[n] !== undefined && (k >= hideAt[n] || STEPS[k].cover || STEPS[k].finale);
     const on = !gone && (STEPS[k].cover || STEPS[k].finale ? true : s <= k);
     const see = xray ? !(isScrew(n) || n.startsWith('plug ') || n.startsWith('cable:')) : (STEPS[k].ghost || []).some(p => n.startsWith(p));
     it.objs.forEach((o, i) => {
       o.visible = on && !(see && !o.isMesh); o.matrix.copy(it.base[i]);
+      if (deskOff[n]) o.matrix.premultiply(new THREE.Matrix4().makeTranslation(deskOff[n].x, deskOff[n].y, deskOff[n].z));
       if (!o.isMesh) return;
       if (o.userData.mat0) o.material = o.userData.mat0;
       if (see && !o.material.transparent) {              // see-through: the deck over the plugs, or the whole robot with the x-ray button
@@ -204,7 +245,7 @@ function setLabels(st) {
   for (const [n, text] of st.labels || []) {
     if (!items[n]) continue;
     const el = document.createElement('div'); el.className = 'plabel'; el.innerHTML = `<i></i><span>${text}</span>`;
-    lbWrap.append(el); lbNow.push({ el, at: items[n].box.getCenter(new THREE.Vector3()) });
+    lbWrap.append(el); lbNow.push({ el, at: boxOf(n).getCenter(new THREE.Vector3()) });
   }
 }
 const lbV = new THREE.Vector3();
@@ -220,11 +261,18 @@ function show(k, replay = false) {
   if (k === cur && !replay) return;
   cur = k;
   const st = STEPS[k], all = Object.keys(items).filter(n => (stepOf[n] ?? 999) <= k);
+  const prevDesk = deskOffsets(k - 1);
   setVisible(k); clearArrows(); setLabels(st);
   controls.autoRotate = !!(st.cover || st.finale); controls.autoRotateSpeed = 1.2;
   if (fe) fe.set(st.finale ? 'happy' : null);
   if (!st.cover && !st.finale) {
     const off = offsets(st);
+    const moved = [];
+    for (const n of all) {                               // a desk unit put on the robot (or on another unit) flies over from the desk
+      if (off[n] || (stepOf[n] ?? 999) >= k) continue;
+      const a = prevDesk[n] || new THREE.Vector3(), b = deskOff[n] || new THREE.Vector3();
+      if (a.distanceToSquared(b) > 1) { off[n] = a.clone().sub(b); moved.push(n); }
+    }
     drawArrows(off);
     for (const n of Object.keys(off)) for (const o of items[n].objs) if (o.isMesh) {
       o.userData.mat0 ||= o.material;
@@ -232,7 +280,8 @@ function show(k, replay = false) {
       o.material = m;
     }
     anim = { t0: performance.now(), off, dur: Object.keys(off).some(isScrew) ? DUR * 1.7 : DUR };
-    aim(st, st.add.filter(n => !n.startsWith('cable:') || st.add.every(m => m.startsWith('cable:') || isScrew(m)) || st.frame_cables), all, false, off);
+    aim(st, st.add.filter(n => !n.startsWith('cable:') || st.add.every(m => m.startsWith('cable:') || isScrew(m)) || st.frame_cables)
+      .concat(moved.filter(n => !n.startsWith('cable:') && !isScrew(n))), all, false, off);
   } else { anim = null; aim(st, Object.keys(items), Object.keys(items), false); }
   renderSide(st, k);
   document.querySelectorAll('#strip button').forEach(b => b.classList.toggle('on', +b.dataset.k === k));
@@ -252,7 +301,7 @@ function totals() {                                     // every screw / insert 
 }
 function renderSide(st, k) {
   $('#snum').textContent = st.cover ? '★' : k;
-  $('#skick').textContent = st.cover ? 'Notifyi M11e · 조립 설명서' : `${st.kicker} · ${k} / ${STEPS.length - 1}단계`;
+  $('#skick').textContent = st.cover ? 'Notifyi M12 · 조립 설명서' : `${st.kicker} · ${k} / ${STEPS.length - 1}단계`;
   $('#stitle').textContent = st.title;
   $('#stext').textContent = st.text;
   const cn = st.cover ? [] : st.conn || [];
@@ -284,7 +333,8 @@ const tmp = new THREE.Matrix4();
     for (const [n, o] of Object.entries(anim.off)) {
       const it = items[n];
       const e = two ? (isScrew(n) ? ease(Math.max(0, (t - 0.5) / 0.5)) : ease(Math.min(1, t / 0.55))) : ease(t);
-      tmp.makeTranslation(o.x * (1 - e), o.y * (1 - e), o.z * (1 - e));
+      const dk = deskOff[n];
+      tmp.makeTranslation(o.x * (1 - e) + (dk ? dk.x : 0), o.y * (1 - e) + (dk ? dk.y : 0), o.z * (1 - e) + (dk ? dk.z : 0));
       it.objs.forEach((ob, i) => {
         ob.matrix.multiplyMatrices(tmp, it.base[i]);
         if (ob.isMesh && ob.material.emissive && ob.material !== ob.userData.mat0) ob.material.emissiveIntensity = 0.45 * Math.sin(Math.PI * Math.min(1, t * 1.25));
@@ -314,6 +364,7 @@ const tmp = new THREE.Matrix4();
   const rev = data.revision, skip = new Set(data.skip);
   STEPS = data.steps;
   STEPS.forEach((s, k) => { s.add.forEach(n => { stepOf[n] = k; }); (s.hide || []).forEach(n => { hideAt[n] = k; }); });
+  unitsFromSteps();
   status.textContent = 'CAD 조립체 불러오는 중…';
   const cfg = await (await fetch(`assets/${rev}/joint_config.json`)).json();
   const gltf = await loadParts(rev);
