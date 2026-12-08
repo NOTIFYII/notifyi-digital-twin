@@ -312,7 +312,7 @@ function renderSide(st, k) {
   $('#sparts').innerHTML = parts.map(p => `<figure class="pc"><img alt="" src="${thumb(p.items)}"><figcaption><b>× ${p.qty}</b><span>${p.label}</span></figcaption></figure>`).join('');
   const hw = st.cover ? totals() : st.hw;
   $('#chw').hidden = !hw.length;
-  $('#chw .cap').textContent = st.cover ? '전체 나사 · 인서트 (단계별 합계)' : '나사 · 인서트 · 소모품';
+  $('#chw .cap').textContent = st.cover ? '전체 나사 (단계별 합계)' : '나사 · 소모품';
   $('#shw').innerHTML = hw.map(h => `<figure class="hw ${h.kind}">${hwIcon(h)}<figcaption><b>× ${h.qty}</b><span>${h.label}</span>${h.tool ? `<em>${h.tool}</em>` : ''}</figcaption></figure>`).join('');
   $('#snotes').innerHTML = st.notes.map(n => `<li>${n}</li>`).join('');
 }

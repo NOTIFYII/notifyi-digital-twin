@@ -1,0 +1,485 @@
+{
+ "revision": "mech_M12_kit",
+ "parts": [
+  {
+   "file": "stl/01_pilot_gauge_M12.stl",
+   "part": "pilot_gauge_M12",
+   "cad_part": "pilot_gauge_M12",
+   "qty": 1,
+   "plate": "P0k_pilot_gauge",
+   "on_bed_mm": [
+    70.0,
+    48.0,
+    36.0
+   ],
+   "watertight": true,
+   "volume_cm3": 35.79,
+   "solid_mass_g": 44.4,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P8_flat_parts",
+   "nameKo": "파일럿 게이지",
+   "changeKo": "파일럿 게이지: 가장 먼저 출력합니다. 키트 나사(M2 × 6, M2.5 × 6, M3 × 8)를 구멍마다 손으로 돌려 넣어, 나사산을 내며 단단히 물리는 가장 큰 구멍을 고릅니다. 판(세로 구멍)과 벽(가로 구멍)을 따로 봅니다. 결과가 임시값과 다르면 알려 주세요. 값을 바꿔 다시 만든 뒤 나머지를 출력합니다.",
+   "colour": "unpainted",
+   "kept": false
+  },
+  {
+   "file": "stl/02_base_shell_front.stl",
+   "part": "base_shell_front",
+   "cad_part": "base_shell_front",
+   "qty": 1,
+   "plate": "P1k_shell_front",
+   "on_bed_mm": [
+    120.0,
+    67.4,
+    77.5
+   ],
+   "watertight": true,
+   "volume_cm3": 55.78,
+   "solid_mass_g": 69.2,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P1_shell_front",
+   "nameKo": "외피 앞쪽",
+   "changeKo": "외피 앞쪽: 바닥 나사 · 걸쇠 보스의 M3 파일럿과 앞 패널 나사 4곳의 M2.5 파일럿이 작아졌습니다(M2 Ø 1.4 · M2.5 Ø 1.9 · M3 Ø 2.4 (게이지로 확정 전 임시값)). 앞 패널 나사 4곳 뒤에 둥근 보스(r 2.6 × 3.5, 윗면 45°)가 생겨 나사가 벽 + 보스에 약 4.8 mm 물립니다(2026-12-08).",
+   "colour": "cream",
+   "kept": false
+  },
+  {
+   "file": "stl/03_base_shell_rear.stl",
+   "part": "base_shell_rear",
+   "cad_part": "base_shell_rear",
+   "qty": 1,
+   "plate": "P10k_shell_rear",
+   "on_bed_mm": [
+    120.0,
+    53.6,
+    77.5
+   ],
+   "watertight": true,
+   "volume_cm3": 45.43,
+   "solid_mass_g": 56.3,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P10_shell_rear",
+   "nameKo": "외피 뒤쪽",
+   "changeKo": "외피 뒤쪽: 바닥 나사 보스와 이음 리브의 M3 파일럿이 작아졌습니다(M2 Ø 1.4 · M2.5 Ø 1.9 · M3 Ø 2.4 (게이지로 확정 전 임시값)).",
+   "colour": "cream",
+   "kept": false
+  },
+  {
+   "file": "stl/04_base_floor.stl",
+   "part": "base_floor",
+   "cad_part": "base_floor",
+   "qty": 1,
+   "plate": "P2k_base_floor",
+   "on_bed_mm": [
+    117.6,
+    108.3,
+    46.0
+   ],
+   "watertight": true,
+   "volume_cm3": 61.24,
+   "solid_mass_g": 75.9,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P2_base_floor",
+   "nameKo": "바닥 트레이",
+   "changeKo": "바닥 트레이: 기둥 6개와 OpenCR 받침 4곳의 M3 파일럿이 작아졌고(M2 Ø 1.4 · M2.5 Ø 1.9 · M3 Ø 2.4 (게이지로 확정 전 임시값)), 고무발 자리가 키트의 Ø 16.5 고무발에 맞게 Ø 17이 되었습니다.",
+   "colour": "dark",
+   "kept": false
+  },
+  {
+   "file": "stl/05_head_face.stl",
+   "part": "head_face",
+   "cad_part": "head_face",
+   "qty": 1,
+   "plate": "P4k_head_face",
+   "on_bed_mm": [
+    98.0,
+    84.4,
+    34.5
+   ],
+   "watertight": true,
+   "volume_cm3": 26.54,
+   "solid_mass_g": 32.9,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P4_head_face",
+   "nameKo": "얼굴 상자 (테 일체)",
+   "changeKo": "얼굴 상자: 받침에 고정하는 보스 4개의 M2 파일럿이 작아졌습니다(M2 Ø 1.4 · M2.5 Ø 1.9 · M3 Ø 2.4 (게이지로 확정 전 임시값)).",
+   "colour": "cream",
+   "kept": false
+  },
+  {
+   "file": "stl/06_camera_cradle.stl",
+   "part": "camera_cradle",
+   "cad_part": "camera_cradle",
+   "qty": 1,
+   "plate": "P5k_cradle",
+   "on_bed_mm": [
+    80.0,
+    70.4,
+    18.8
+   ],
+   "watertight": true,
+   "volume_cm3": 13.55,
+   "solid_mass_g": 16.8,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P5_camera_cradle",
+   "nameKo": "카메라 받침 판",
+   "changeKo": "카메라 받침 판과 팔: 카메라 보드 기둥 4개와 팔 플랜지의 M2 파일럿이 작아졌습니다(M2 Ø 1.4 · M2.5 Ø 1.9 · M3 Ø 2.4 (게이지로 확정 전 임시값)). 카메라 기둥 구멍은 판 뒤까지 뚫렸습니다: 카메라 나사가 M2x8이 되어(약 7 mm 물림) 구멍 바닥에 닿지 않게. 팔 플랜지의 파일럿도 끝까지 뚫렸습니다: M2x6 끝이 막힌 구멍 바닥보다 0.2 mm 더 들어가던 것(2026-12-08).",
+   "colour": "cream",
+   "kept": false
+  },
+  {
+   "file": "stl/07_cradle_arm_L.stl",
+   "part": "cradle_arm_L",
+   "cad_part": "cradle_arm_L",
+   "qty": 1,
+   "plate": "P5k_cradle",
+   "on_bed_mm": [
+    27.2,
+    11.3,
+    46.8
+   ],
+   "watertight": true,
+   "volume_cm3": 3.13,
+   "solid_mass_g": 3.9,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P5_camera_cradle",
+   "nameKo": "받침 팔 (왼쪽)",
+   "changeKo": "카메라 받침 판과 팔: 카메라 보드 기둥 4개와 팔 플랜지의 M2 파일럿이 작아졌습니다(M2 Ø 1.4 · M2.5 Ø 1.9 · M3 Ø 2.4 (게이지로 확정 전 임시값)). 카메라 기둥 구멍은 판 뒤까지 뚫렸습니다: 카메라 나사가 M2x8이 되어(약 7 mm 물림) 구멍 바닥에 닿지 않게. 팔 플랜지의 파일럿도 끝까지 뚫렸습니다: M2x6 끝이 막힌 구멍 바닥보다 0.2 mm 더 들어가던 것(2026-12-08).",
+   "colour": "cream",
+   "kept": false
+  },
+  {
+   "file": "stl/08_cradle_arm_R.stl",
+   "part": "cradle_arm_R",
+   "cad_part": "cradle_arm_R",
+   "qty": 1,
+   "plate": "P5k_cradle",
+   "on_bed_mm": [
+    27.2,
+    11.3,
+    46.8
+   ],
+   "watertight": true,
+   "volume_cm3": 3.13,
+   "solid_mass_g": 3.9,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P5_camera_cradle",
+   "nameKo": "받침 팔 (오른쪽)",
+   "changeKo": "카메라 받침 판과 팔: 카메라 보드 기둥 4개와 팔 플랜지의 M2 파일럿이 작아졌습니다(M2 Ø 1.4 · M2.5 Ø 1.9 · M3 Ø 2.4 (게이지로 확정 전 임시값)). 카메라 기둥 구멍은 판 뒤까지 뚫렸습니다: 카메라 나사가 M2x8이 되어(약 7 mm 물림) 구멍 바닥에 닿지 않게. 팔 플랜지의 파일럿도 끝까지 뚫렸습니다: M2x6 끝이 막힌 구멍 바닥보다 0.2 mm 더 들어가던 것(2026-12-08).",
+   "colour": "cream",
+   "kept": false
+  },
+  {
+   "file": "stl/09_head_strap.stl",
+   "part": "head_strap",
+   "cad_part": "head_strap",
+   "qty": 1,
+   "plate": "P7k_strap",
+   "on_bed_mm": [
+    52.2,
+    30.0,
+    37.0
+   ],
+   "watertight": true,
+   "volume_cm3": 6.44,
+   "solid_mass_g": 8.0,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P7_sled_strap",
+   "nameKo": "머리 윗판",
+   "changeKo": "머리 윗판: 안테나 자리가 D자 구멍 + 밑에서 넣는 M2 × 6 카운터보어로 바뀌었습니다(접착제 없음).",
+   "colour": "cream",
+   "kept": false
+  },
+  {
+   "file": "stl/10_face_plate_printed.stl",
+   "part": "face_plate_printed",
+   "cad_part": "face_plate_printed",
+   "qty": 1,
+   "plate": "P8k_flat",
+   "on_bed_mm": [
+    76.0,
+    62.4,
+    4.8
+   ],
+   "watertight": true,
+   "volume_cm3": 8.06,
+   "solid_mass_g": 10.0,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P8_flat_parts",
+   "nameKo": "얼굴 판 (렌즈 통 일체)",
+   "changeKo": "얼굴 판(스모크 아크릴 + PVC 마스크 대신, 뒤에 렌즈 통 일체)과 어깨판(핀 구멍 Ø 1.9, 케이블 타이 고리 대신 눌러 끼우는 클립).",
+   "colour": "black",
+   "kept": false
+  },
+  {
+   "file": "stl/11_shoulder_plate.stl",
+   "part": "shoulder_plate",
+   "cad_part": "shoulder_plate",
+   "qty": 1,
+   "plate": "P8k_flat",
+   "on_bed_mm": [
+    37.7,
+    18.6,
+    7.2
+   ],
+   "watertight": true,
+   "volume_cm3": 1.48,
+   "solid_mass_g": 1.8,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P8_flat_parts",
+   "nameKo": "어깨판",
+   "changeKo": "얼굴 판(스모크 아크릴 + PVC 마스크 대신, 뒤에 렌즈 통 일체)과 어깨판(핀 구멍 Ø 1.9, 케이블 타이 고리 대신 눌러 끼우는 클립).",
+   "colour": "cream",
+   "kept": false
+  },
+  {
+   "file": "stl/12_pi_posts.stl",
+   "part": "pi_posts",
+   "cad_part": "pi_posts",
+   "qty": 1,
+   "plate": "P9k_small",
+   "on_bed_mm": [
+    64.0,
+    55.0,
+    20.0
+   ],
+   "watertight": true,
+   "volume_cm3": 2.03,
+   "solid_mass_g": 2.5,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P9_small_parts",
+   "nameKo": "Pi 기둥 4개 (한 조각)",
+   "changeKo": "Pi 기둥 4개(산 스탠드오프 대신, 세워서)와 한 몸 안테나 2개(안쪽 면을 바닥에 눕혀서, 서포트 없음).",
+   "colour": "dark",
+   "kept": false
+  },
+  {
+   "file": "stl/13_antennas.stl",
+   "part": "antennas",
+   "cad_part": "antennas",
+   "qty": 2,
+   "plate": "P9k_small",
+   "on_bed_mm": [
+    56.4,
+    9.6,
+    5.5
+   ],
+   "watertight": true,
+   "volume_cm3": 0.97,
+   "solid_mass_g": 1.2,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P9_small_parts",
+   "nameKo": "안테나 (막대 · 잎 한 몸)",
+   "changeKo": "Pi 기둥 4개(산 스탠드오프 대신, 세워서)와 한 몸 안테나 2개(안쪽 면을 바닥에 눕혀서, 서포트 없음).",
+   "colour": "olive",
+   "kept": false
+  },
+  {
+   "file": "stl/14_pivot_seat.stl",
+   "part": "pivot_seat",
+   "cad_part": "pivot_seat",
+   "qty": 6,
+   "plate": "P11k_caps",
+   "on_bed_mm": [
+    22.6,
+    22.6,
+    3.3
+   ],
+   "watertight": true,
+   "volume_cm3": 0.41,
+   "solid_mass_g": 0.5,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P9_small_parts",
+   "nameKo": "허브 캡 받침",
+   "changeKo": "모터 허브 캡 6벌 (2026-12-08 추가). 받침: 요크 다리의 힌지 나사 3개 밑에 깔려 나사로 고정되는 0.8 mm 원판 + 가운데 기둥. 덮개: 90° 돌린 채 기둥에 끼우고 되돌려 잠급니다(귀와 같은 방식). 접착제 · 압입 없음, 나사 머리는 덮개 밑에 숨습니다. 받침은 원판을 바닥에, 덮개는 윗면을 바닥에 두고 출력합니다. 서포트 없음.",
+   "colour": "dark",
+   "kept": false
+  },
+  {
+   "file": "stl/15_pivot_cover.stl",
+   "part": "pivot_cover",
+   "cad_part": "pivot_cover",
+   "qty": 6,
+   "plate": "P11k_caps",
+   "on_bed_mm": [
+    26.6,
+    26.6,
+    3.2
+   ],
+   "watertight": true,
+   "volume_cm3": 1.03,
+   "solid_mass_g": 1.3,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P9_small_parts",
+   "nameKo": "허브 캡 덮개",
+   "changeKo": "모터 허브 캡 6벌 (2026-12-08 추가). 받침: 요크 다리의 힌지 나사 3개 밑에 깔려 나사로 고정되는 0.8 mm 원판 + 가운데 기둥. 덮개: 90° 돌린 채 기둥에 끼우고 되돌려 잠급니다(귀와 같은 방식). 접착제 · 압입 없음, 나사 머리는 덮개 밑에 숨습니다. 받침은 원판을 바닥에, 덮개는 윗면을 바닥에 두고 출력합니다. 서포트 없음.",
+   "colour": "dark",
+   "kept": false
+  },
+  {
+   "file": "kept/servo_deck.stl",
+   "part": "servo_deck",
+   "cad_part": "servo_deck",
+   "qty": 1,
+   "nameKo": "서보 데크",
+   "colour": "dark",
+   "kept": true,
+   "same_as_m12": true,
+   "on_bed_mm": [
+    114.2,
+    104.2,
+    40.5
+   ]
+  },
+  {
+   "file": "kept/yoke.stl",
+   "part": "yoke",
+   "cad_part": "yoke",
+   "qty": 3,
+   "nameKo": "요크",
+   "colour": "cream",
+   "kept": true,
+   "same_as_m12": true,
+   "on_bed_mm": [
+    46.2,
+    26.0,
+    39.0
+   ]
+  },
+  {
+   "file": "kept/battery_sled.stl",
+   "part": "battery_sled",
+   "cad_part": "battery_sled",
+   "qty": 1,
+   "nameKo": "배터리 슬레드 + 문",
+   "colour": "cream",
+   "kept": true,
+   "same_as_m12": true,
+   "on_bed_mm": [
+    116.8,
+    36.4,
+    33.6
+   ]
+  },
+  {
+   "file": "kept/door_latch.stl",
+   "part": "door_latch",
+   "cad_part": "door_latch",
+   "qty": 1,
+   "nameKo": "문 버튼",
+   "colour": "dark",
+   "kept": true,
+   "same_as_m12": true,
+   "on_bed_mm": [
+    23.5,
+    9.0,
+    2.8
+   ]
+  },
+  {
+   "file": "kept/base_front_panel.stl",
+   "part": "base_front_panel",
+   "cad_part": "base_front_panel",
+   "qty": 1,
+   "nameKo": "앞 패널",
+   "colour": "black",
+   "kept": true,
+   "same_as_m12": true,
+   "on_bed_mm": [
+    92.0,
+    46.0,
+    1.2
+   ]
+  },
+  {
+   "file": "kept/cable_bushing.stl",
+   "part": "cable_bushing",
+   "cad_part": "cable_bushing",
+   "qty": 1,
+   "nameKo": "케이블 부싱",
+   "colour": "olive",
+   "kept": true,
+   "same_as_m12": true,
+   "on_bed_mm": [
+    16.0,
+    15.8,
+    4.6
+   ]
+  },
+  {
+   "file": "kept/turntable_ring.stl",
+   "part": "turntable_ring",
+   "cad_part": "turntable_ring",
+   "qty": 1,
+   "nameKo": "턴테이블 링",
+   "colour": "olive",
+   "kept": true,
+   "same_as_m12": true,
+   "on_bed_mm": [
+    58.0,
+    58.0,
+    4.0
+   ]
+  },
+  {
+   "file": "kept/display_frame.stl",
+   "part": "display_frame",
+   "cad_part": "display_frame",
+   "qty": 1,
+   "nameKo": "디스플레이 프레임",
+   "colour": "dark",
+   "kept": true,
+   "same_as_m12": true,
+   "on_bed_mm": [
+    60.4,
+    31.7,
+    16.4
+   ]
+  },
+  {
+   "file": "kept/head_ears.stl",
+   "part": "head_ears",
+   "cad_part": "head_ears",
+   "qty": 2,
+   "nameKo": "귀",
+   "colour": "olive",
+   "kept": true,
+   "same_as_m12": true,
+   "on_bed_mm": [
+    24.0,
+    24.0,
+    5.1
+   ]
+  },
+  {
+   "file": "kept/joint_keeper.stl",
+   "part": "joint_keeper",
+   "cad_part": "joint_keeper",
+   "qty": 1,
+   "nameKo": "이음부 보관대",
+   "colour": "dark",
+   "kept": true,
+   "same_as_m12": true,
+   "on_bed_mm": [
+    33.3,
+    12.7,
+    6.4
+   ]
+  }
+ ]
+}

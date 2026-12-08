@@ -168,6 +168,19 @@
 #printSide .m11box .kick { margin: 0 0 4px; font-weight: 700; color: #57c785; letter-spacing: .02em; }
 #printSide .m11box p { margin: 6px 0; }
 
+/* 2026-12-08: the print tab is M12 only - plates to print, then the parts kept from the M11 prints */
+#printSide [hidden] { display: none !important; }
+#printSide h2.lst { font-size: 12.5px; margin: 14px 0 4px; color: var(--ink); text-transform: none; letter-spacing: 0; }
+#printSide .note.first { border-left: 3px solid #ffb36b; padding-left: 8px; }
+#printSide i.sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1px solid rgba(255,255,255,.3); }
+#kept { list-style: none; margin: 6px 0; padding: 0; display: grid; gap: 4px; }
+#kept li button { width: 100%; display: flex; justify-content: space-between; gap: 8px; text-align: left; }
+#kept li button.on { outline: 2px solid #8fb4ff; }
+#plates .mt, #kept .mt { color: var(--mute); font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#plates u.tg { text-decoration: none; font-size: 10.5px; padding: 0 5px; margin-left: 4px; border-radius: 8px; border: 1px solid var(--line); white-space: nowrap; }
+#plates u.tg.first { color: #ffb36b; border-color: #7a4b1d; }
+#paint { list-style: none; padding-left: 0 !important; }
+
 </style>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/" } }
@@ -177,80 +190,53 @@
 <div class="nfy-topbar"><a class="nfy-brand" href="index.html">Notifyi</a><nav class="tabs"><a class="tab" href="index.html">3D 모델</a><a class="tab on" href="print.html">출력 도면</a><a class="tab" href="assembly.html">조립 설명서</a><a class="tab" href="research.html">연구 · 논문</a><button type="button" class="tab info" data-open="infoOverlay">기준 부품 · 전원 안내</button></nav><div class="nfy-right"></div></div>
 <div id="printPage">
   <aside class="panel" id="printSide">
-    <h1>M11c · Cubicon 출력 (.hfb)</h1>
-    <p class="note">학교 <b>Cubicon Single Plus</b>(베드 240 × 190 × 200 mm)는 <b>Cubicreator로 슬라이스한 .hfb</b>만 출력합니다. 아래 10판의 .hfb는 Cubicreator4(장비 3DP-310F · PLA)로 저장한 파일입니다 — <b>USB 메모리(FAT32)에 넣고 프린터에서 고르면 바로 출력</b>됩니다(영문 파일명만 보임). <b>흰 PLA</b>로 뽑은 뒤 RC3 색으로 칠합니다. 판을 누르면 그 판이 베드 위에 놓인 그대로 보입니다(색 = 칠할 색).</p>
-    <p class="note"><b>M12 · 키트만으로 (2026-12-08)</b>: 디바이스마트에서 받은 키트와 이미 가진 부품만으로 조립되게 <b>10판</b>(파일럿 게이지 포함)을 출력합니다(맨 위 M12 표).
-     나사가 플라스틱을 깎으며 들어가야 하는 <b>파일럿 구멍을 줄였고</b>(임시값), 산 스탠드오프 · 아크릴 · 폼 · 접착제 · 케이블 타이 대신 출력 부품을 넣었고, <b>모터 허브 캡</b>을 다시 달았습니다. <b>P0k 파일럿 게이지부터</b> 출력하세요. 표에 없는 부품은 아래 M11e · M11c 파일 그대로입니다.</p>
-    <p class="note"><b>M11e (2026-11-17)</b>: 카메라를 디바이스마트 OV9726으로 바꾸면서 아래 <b>4판을 다시</b> 출력합니다 — 얼굴 상자(테 일체, 위로 5.4 mm 커짐), 카메라 받침(판 + 팔 2), 앞 패널(나사 고정), 작은 부품(돌려 끼우는 귀 2 · 디스플레이 프레임 · 이음부 보관대 2; 피벗 캡은 없음). <b>4판 모두 지지대 없음</b>. 아크릴은 76 × 62.4 mm(맨 위 M11e 표). 나머지 판은 아래 M11c 파일 그대로입니다.</p>
-    <details open id="m12k"><summary>M12 (키트만으로): 출력할 판 10개 = 파일럿 게이지 1 + 다시 출력 9 (2026-12-08)</summary><p class="note">디바이스마트에서 받은 키트와 이미 가진 부품만으로 조립되게 바꾼 판입니다. 나사가 스스로 나사산을 내며 들어가는 <b>파일럿 구멍</b>을 줄였고(M2 Ø 1.4 · M2.5 Ø 1.9 · M3 Ø 2.4, <b>임시값</b>), 키트에 없는 스탠드오프 · 아크릴 · 폼 · 접착제 · 케이블 타이 대신 출력 부품을 넣었고, 모터 허브 캡(받침 + 돌려 끼우는 덮개)을 다시 달았습니다. <b>P0k 파일럿 게이지를 먼저</b> 출력해 키트 나사로 시험하세요. 모든 판의 .hfb는 지금 임시값으로 만들어 두었습니다. 게이지에서 임시값이 맞으면 그대로 출력하고, 다르면 알려 주세요: 그 값으로 다시 만들고, 파일럿 구멍이 있는 판만 다시 슬라이스합니다(P11k 허브 캡은 파일럿이 없어 그대로). 그대로 쓰는 M11 출력물: servo_deck, yoke_1, yoke_2, yoke_3, battery_sled, door_latch, base_front_panel, cable_bushing, turntable_ring, display_frame, head_ears, joint_keeper. 지지대는 모두 끔. 10개 판의 .hfb가 있습니다(Cubicreator4로 저장, 파일 안의 설정값을 확인함). 합계 Cubicreator 예상 약 <b>32:11 · 311 g</b>.</p><table class="plates"><thead><tr><th>판</th><th>바뀐 점</th><th>Cubicreator4 설정</th><th>받기</th></tr></thead><tbody><tr><td><b>P0k_pilot_gauge</b> <b>← 가장 먼저</b><br><small>1조각 · P8_flat_parts 설정 · 3:16 · 29 g</small></td><td>파일럿 게이지: 가장 먼저 출력합니다. 키트 나사(M2 × 6, M2.5 × 6, M3 × 8)를 구멍마다 손으로 돌려 넣어, 나사산을 내며 단단히 물리는 가장 큰 구멍을 고릅니다. 판(세로 구멍)과 벽(가로 구멍)을 따로 봅니다. 결과가 임시값과 다르면 알려 주세요. 값을 바꿔 다시 만든 뒤 나머지를 출력합니다.</td><td>레이어 0.2 mm · 벽 4줄 · 채움 20 % · 지지대 아니오 · 스커트</td><td><a class="btn" href="assets/mech_M11e_parts/print/m12k/hfb/M12k_P0k_pilot_gauge.hfb" download>.hfb 받기</a> <a class="btn" href="assets/mech_M11e_parts/print/m12k/cubicon_plates/P0k_pilot_gauge.stl" download>STL</a> <a class="btn" href="assets/mech_M11e_parts/print/m12k/cubicon_plates/P0k_pilot_gauge.3mf" download>3MF</a></td></tr><tr><td><b>P1k_shell_front</b><br><small>1조각 · P1_shell_front 설정 · 5:47 · 66 g</small></td><td>외피 앞쪽: 바닥 나사 · 걸쇠 보스의 M3 파일럿과 앞 패널 나사 4곳의 M2.5 파일럿이 작아졌습니다(M2 Ø 1.4 · M2.5 Ø 1.9 · M3 Ø 2.4 (게이지로 확정 전 임시값)). 앞 패널 나사 4곳 뒤에 둥근 보스(r 2.6 × 3.5, 윗면 45°)가 생겨 나사가 벽 + 보스에 약 4.8 mm 물립니다(2026-12-08).</td><td>레이어 0.2 mm · 벽 6줄 · 채움 15 % · 지지대 아니오 · 스커트</td><td><a class="btn" href="assets/mech_M11e_parts/print/m12k/hfb/M12k_P1k_shell_front.hfb" download>.hfb 받기</a> <a class="btn" href="assets/mech_M11e_parts/print/m12k/cubicon_plates/P1k_shell_front.stl" download>STL</a> <a class="btn" href="assets/mech_M11e_parts/print/m12k/cubicon_plates/P1k_shell_front.3mf" download>3MF</a></td></tr><tr><td><b>P10k_shell_rear</b><br><small>1조각 · P10_shell_rear 설정 · 5:04 · 55 g</small></td><td>외피 뒤쪽: 바닥 나사 보스와 이음 리브의 M3 파일럿이 작아졌습니다(M2 Ø 1.4 · M2.5 Ø 1.9 · M3 Ø 2.4 (게이지로 확정 전 임시값)).</td><td>레이어 0.2 mm · 벽 6줄 · 채움 15 % · 지지대 아니오 · 스커트</td><td><a class="btn" href="assets/mech_M11e_parts/print/m12k/hfb/M12k_P10k_shell_rear.hfb" download>.hfb 받기</a> <a class="btn" href="assets/mech_M11e_parts/print/m12k/cubicon_plates/P10k_shell_rear.stl" download>STL</a> <a class="btn" href="assets/mech_M11e_parts/print/m12k/cubicon_plates/P10k_shell_rear.3mf" download>3MF</a></td></tr><tr><td><b>P2k_base_floor</b><br><small>1조각 · P2_base_floor 설정 · 6:13 · 64 g</small></td><td>바닥 트레이: 기둥 6개와 OpenCR 받침 4곳의 M3 파일럿이 작아졌고(M2 Ø 1.4 · M2.5 Ø 1.9 · M3 Ø 2.4 (게이지로 확정 전 임시값)), 고무발 자리가 키트의 Ø 16.5 고무발에 맞게 Ø 17이 되었습니다.</td><td>레이어 0.2 mm · 벽 4줄 · 채움 30 % · 지지대 아니오 · 스커트</td><td><a class="btn" href="assets/mech_M11e_parts/print/m12k/hfb/M12k_P2k_base_floor.hfb" download>.hfb 받기</a> <a class="btn" href="assets/mech_M11e_parts/print/m12k/cubicon_plates/P2k_base_floor.stl" download>STL</a> <a class="btn" href="assets/mech_M11e_parts/print/m12k/cubicon_plates/P2k_base_floor.3mf" download>3MF</a></td></tr><tr><td><b>P4k_head_face</b><br><small>1조각 · P4_head_face 설정 · 2:41 · 29 g</small></td><td>얼굴 상자: 받침에 고정하는 보스 4개의 M2 파일럿이 작아졌습니다(M2 Ø 1.4 · M2.5 Ø 1.9 · M3 Ø 2.4 (게이지로 확정 전 임시값)).</td><td>레이어 0.2 mm · 벽 4줄 · 채움 20 % · 지지대 아니오 · 스커트</td><td><a class="btn" href="assets/mech_M11e_parts/print/m12k/hfb/M12k_P4k_head_face.hfb" download>.hfb 받기</a> <a class="btn" href="assets/mech_M11e_parts/print/m12k/cubicon_plates/P4k_head_face.stl" download>STL</a> <a class="btn" href="assets/mech_M11e_parts/print/m12k/cubicon_plates/P4k_head_face.3mf" download>3MF</a></td></tr><tr><td><b>P5k_cradle</b><br><small>3조각 · P5_camera_cradle 설정 · 3:11 · 26 g</small></td><td>카메라 받침 판과 팔: 카메라 보드 기둥 4개와 팔 플랜지의 M2 파일럿이 작아졌습니다(M2 Ø 1.4 · M2.5 Ø 1.9 · M3 Ø 2.4 (게이지로 확정 전 임시값)). 카메라 기둥 구멍은 판 뒤까지 뚫렸습니다: 카메라 나사가 M2x8이 되어(약 7 mm 물림) 구멍 바닥에 닿지 않게. 팔 플랜지의 파일럿도 끝까지 뚫렸습니다: M2x6 끝이 막힌 구멍 바닥보다 0.2 mm 더 들어가던 것(2026-12-08).</td><td>레이어 0.2 mm · 벽 5줄 · 채움 60 % · 지지대 아니오 · 브림</td><td><a class="btn" href="assets/mech_M11e_parts/print/m12k/hfb/M12k_P5k_cradle.hfb" download>.hfb 받기</a> <a class="btn" href="assets/mech_M11e_parts/print/m12k/cubicon_plates/P5k_cradle.stl" download>STL</a> <a class="btn" href="assets/mech_M11e_parts/print/m12k/cubicon_plates/P5k_cradle.3mf" download>3MF</a></td></tr><tr><td><b>P7k_strap</b><br><small>1조각 · P7_sled_strap 설정 · 1:16 · 9 g</small></td><td>머리 윗판: 안테나 자리가 D자 구멍 + 밑에서 넣는 M2 × 6 카운터보어로 바뀌었습니다(접착제 없음).</td><td>레이어 0.2 mm · 벽 4줄 · 채움 40 % · 지지대 아니오 · 브림</td><td><a class="btn" href="assets/mech_M11e_parts/print/m12k/hfb/M12k_P7k_strap.hfb" download>.hfb 받기</a> <a class="btn" href="assets/mech_M11e_parts/print/m12k/cubicon_plates/P7k_strap.stl" download>STL</a> <a class="btn" href="assets/mech_M11e_parts/print/m12k/cubicon_plates/P7k_strap.3mf" download>3MF</a></td></tr><tr><td><b>P8k_flat</b><br><small>2조각 · P8_flat_parts 설정 · 1:10 · 13 g</small></td><td>얼굴 판(스모크 아크릴 + PVC 마스크 대신, 뒤에 렌즈 통 일체)과 어깨판(핀 구멍 Ø 1.9, 케이블 타이 고리 대신 눌러 끼우는 클립).</td><td>레이어 0.2 mm · 벽 4줄 · 채움 100 % · 지지대 아니오 · 스커트</td><td><a class="btn" href="assets/mech_M11e_parts/print/m12k/hfb/M12k_P8k_flat.hfb" download>.hfb 받기</a> <a class="btn" href="assets/mech_M11e_parts/print/m12k/cubicon_plates/P8k_flat.stl" download>STL</a> <a class="btn" href="assets/mech_M11e_parts/print/m12k/cubicon_plates/P8k_flat.3mf" download>3MF</a></td></tr><tr><td><b>P9k_small</b><br><small>3조각 · P9_small_parts 설정 · 1:29 · 7 g</small></td><td>Pi 기둥 4개(산 스탠드오프 대신, 세워서)와 한 몸 안테나 2개(안쪽 면을 바닥에 눕혀서, 서포트 없음).</td><td>레이어 0.12 mm · 벽 4줄 · 채움 100 % · 지지대 아니오 · 브림</td><td><a class="btn" href="assets/mech_M11e_parts/print/m12k/hfb/M12k_P9k_small.hfb" download>.hfb 받기</a> <a class="btn" href="assets/mech_M11e_parts/print/m12k/cubicon_plates/P9k_small.stl" download>STL</a> <a class="btn" href="assets/mech_M11e_parts/print/m12k/cubicon_plates/P9k_small.3mf" download>3MF</a></td></tr><tr><td><b>P11k_caps</b><br><small>12조각 · P9_small_parts 설정 · 2:04 · 14 g</small></td><td>모터 허브 캡 6벌 (2026-12-08 추가). 받침: 요크 다리의 힌지 나사 3개 밑에 깔려 나사로 고정되는 0.8 mm 원판 + 가운데 기둥. 덮개: 90° 돌린 채 기둥에 끼우고 되돌려 잠급니다(귀와 같은 방식). 접착제 · 압입 없음, 나사 머리는 덮개 밑에 숨습니다. 받침은 원판을 바닥에, 덮개는 윗면을 바닥에 두고 출력합니다. 서포트 없음.</td><td>레이어 0.12 mm · 벽 4줄 · 채움 100 % · 지지대 아니오 · 브림</td><td><a class="btn" href="assets/mech_M11e_parts/print/m12k/hfb/M12k_P11k_caps.hfb" download>.hfb 받기</a> <a class="btn" href="assets/mech_M11e_parts/print/m12k/cubicon_plates/P11k_caps.stl" download>STL</a> <a class="btn" href="assets/mech_M11e_parts/print/m12k/cubicon_plates/P11k_caps.3mf" download>3MF</a></td></tr></tbody></table></details><details open id="m11e"><summary>M11e: 다시 출력할 판 4개 (2026-11-17)</summary><p class="note">디바이스마트 OV9726 카메라(기판 30 × 25 mm)와 「모든 부품을 나사로, 지지대 없이」에 맞춰 4판을 다시 출력합니다. 나머지 부품은 아래 M11c 판 그대로입니다. 설정은 바꾸는 판(P4, P5, P8, P9)의 Cubicreator 값을 쓰고 <b>지지대는 모두 끔</b>. 4개 판의 .hfb가 있습니다(Cubicreator4 4.5.4로 저장, 파일 안의 설정값을 확인함). 합계 약 8.9시간 · 74 g.</p><table class="plates"><thead><tr><th>부품</th><th>바뀐 점</th><th>Cubicreator4 설정</th><th>받기</th></tr></thead><tbody><tr><td><b>P4e_head_face</b><br><small>1조각 · P4_head_face 대신 · 2:40 · 29 g</small></td><td>얼굴 상자: 새 카메라 보드가 디스플레이 아래에 서도록 위로 5.4 mm 커졌고(디스플레이 5.6 mm 위로), 얼굴 테가 함께 출력됩니다(따로 붙이지 않음).</td><td>레이어 0.2 mm · 벽 4줄 · 채움 20 % · 지지대 아니오 · 스커트</td><td><a class="btn" href="assets/mech_M11e_parts/print/m11e/hfb/M11e_P4e_head_face.hfb" download>.hfb 받기</a> <a class="btn" href="assets/mech_M11e_parts/print/m11e/cubicon_plates/P4e_head_face.stl" download>STL</a> <a class="btn" href="assets/mech_M11e_parts/print/m11e/cubicon_plates/P4e_head_face.3mf" download>3MF</a></td></tr><tr><td><b>P5e_cradle</b><br><small>3조각 · P5_camera_cradle 대신 · 3:10 · 26 g</small></td><td>카메라 받침: 판 + 팔 두 개로 나눠 셋 다 지지대 없이 출력됩니다. 판에는 OV9726 보드 기둥 4개(M2 × 3)와 케이블 홈, 팔은 판 뒤에 M2 × 6 두 개씩, 팔의 패드에 귀를 돌려 끼우는 홈.</td><td>레이어 0.2 mm · 벽 5줄 · 채움 60 % · 지지대 아니오 · 브림</td><td><a class="btn" href="assets/mech_M11e_parts/print/m11e/hfb/M11e_P5e_cradle.hfb" download>.hfb 받기</a> <a class="btn" href="assets/mech_M11e_parts/print/m11e/cubicon_plates/P5e_cradle.stl" download>STL</a> <a class="btn" href="assets/mech_M11e_parts/print/m11e/cubicon_plates/P5e_cradle.3mf" download>3MF</a></td></tr><tr><td><b>P8e_front_panel</b><br><small>1조각 · P8_flat_parts 대신 · 0:42 · 7 g</small></td><td>앞 패널: 붙이지 않고 M2.5 × 6 네 개로 외피의 공기 구멍에 나사 고정. 그 네 구멍만 Ø 2.8로 넓어졌습니다(있는 패널은 그 4곳을 2.8 mm로 뚫어도 됨).</td><td>레이어 0.2 mm · 벽 4줄 · 채움 100 % · 지지대 아니오 · 스커트</td><td><a class="btn" href="assets/mech_M11e_parts/print/m11e/hfb/M11e_P8e_front_panel.hfb" download>.hfb 받기</a> <a class="btn" href="assets/mech_M11e_parts/print/m11e/cubicon_plates/P8e_front_panel.stl" download>STL</a> <a class="btn" href="assets/mech_M11e_parts/print/m11e/cubicon_plates/P8e_front_panel.3mf" download>3MF</a></td></tr><tr><td><b>P9e_small_parts</b><br><small>5조각 · P9_small_parts 대신 · 2:23 · 13 g</small></td><td>작은 부품: 귀 2개(나사 없이 돌려 끼움), 디스플레이 프레임(눕혀 꽂는 플러그 자리), 디스플레이 이음부 보관대 2개(1개 여분). 피벗 캡은 없어졌습니다.</td><td>레이어 0.12 mm · 벽 4줄 · 채움 100 % · 지지대 아니오 · 브림</td><td><a class="btn" href="assets/mech_M11e_parts/print/m11e/hfb/M11e_P9e_small_parts.hfb" download>.hfb 받기</a> <a class="btn" href="assets/mech_M11e_parts/print/m11e/cubicon_plates/P9e_small_parts.stl" download>STL</a> <a class="btn" href="assets/mech_M11e_parts/print/m11e/cubicon_plates/P9e_small_parts.3mf" download>3MF</a></td></tr></tbody></table></details>
+    <h1>M12 키트 · Cubicon 출력 (.hfb)</h1>
+    <p class="note">3D 모델 · 조립 설명서와 같은 <b>M12</b>(디바이스마트 키트와 가진 부품만으로, 2026-12-08) 기준입니다. 학교 <b>Cubicon Single Plus</b>(베드 240 × 190 × 200 mm)는 <b>Cubicreator로 슬라이스한 .hfb</b>만 출력합니다. 아래 10판의 .hfb를 <b>USB 메모리(FAT32)에 넣고 프린터에서 고르면 바로 출력</b>됩니다(영문 파일명만 보임). 모두 <b>흰 PLA</b>로 뽑고 칠합니다. 판을 누르면 베드 위에 놓인 그대로 보입니다(색 = 칠할 색).</p>
+    <p class="note first"><b>P0k 파일럿 게이지를 가장 먼저</b> 출력해 키트 나사로 시험하세요. 나사가 플라스틱을 깎으며 들어가는 파일럿 구멍(M2 Ø 1.4 · M2.5 Ø 1.9 · M3 Ø 2.4)은 아직 <b>임시값</b>입니다. 게이지 결과가 다르면 알려 주세요: 그 값으로 다시 만들어 파일럿이 있는 판(P11k 허브 캡만 빼고 모두)을 다시 슬라이스합니다.</p>
     <p class="sub" id="summary">불러오는 중…</p>
+    <h2 class="lst">출력할 판</h2>
     <ul id="plates"></ul>
+    <h2 class="lst">이미 출력한 부품 · 다시 뽑지 않음</h2>
+    <p class="note">M11 때 출력한 부품 가운데 M12에서도 그대로 쓰는 것입니다. 각 부품을 M12 CAD의 같은 부품과 비교해 형상이 같음을 확인했습니다. 누르면 출력했던 방향 그대로 보입니다. STL은 망가져서 다시 뽑아야 할 때만 쓰세요.</p>
+    <ul id="kept"></ul>
     <h2 id="pname">–</h2>
-    <p class="btns"><a id="hfb" class="btn main" href="#">.hfb 받기</a> <a id="platestl" class="btn" href="#">이 판 STL</a>
+    <p class="btns"><a id="hfb" class="btn main" href="#">.hfb 받기</a> <a id="platestl" class="btn" href="#">STL</a> <a id="plate3mf" class="btn" href="#">3MF</a>
       <button type="button" data-view="three_quarter">입체</button><button type="button" data-view="top">위</button><button type="button" data-view="side">옆</button></p>
+    <p class="change" id="why"></p>
     <div class="facts" id="facts"></div>
-    <h3>이 판에 들어간 조각</h3>
+    <h3 id="piecesHd">이 판에 들어간 조각</h3>
     <ul id="pieces" class="pieces"></ul>
-    <p class="note"><b>M11d (2026-11-02)</b>: 출력 부품은 M11c와 같습니다. 바뀐 것은 설명서와 3D의 나사 · 케이블, 그리고 구매 나사 규격입니다. 아래 파일은 그대로 쓰세요.</p>
-    <p class="note"><b>M11c (2026-11-02)</b>: <b>외피를 맨 마지막에</b> 씌웁니다 — 외피가 앞뒤 두 쪽(P1 · P10)으로 나뉘어, 로봇을 다 조립하고 배선을 정리한 뒤 닫고, 나사 6개만 풀면 다시 열립니다. 나사 72개를 실제 구멍과 하나씩 대조해 고쳤습니다: M3 Ø 2.7 · M2 Ø 1.7(인서트 없음), 작은 가로 구멍 안에 지지대 없음, 0.3 mm 막 없음, 어깨판 나사를 P3의 실제 구멍으로. <b>이미 출력했다면</b> 꼭 새로 뽑을 것은 <b>외피 두 쪽과 어깨판</b>입니다(부품별 STL). 다른 부품의 재사용 방법은 조립 설명서 첫 단계에 있습니다.</p>
     <details>
       <summary>부품별 STL (다른 슬라이서 · 수정용)</summary>
       <p class="btns"><a id="zip" class="btn" href="#">전체 STL (zip)</a> <a class="btn" id="tablejson" href="#" target="_blank" rel="noopener">판 표 JSON</a></p>
       <ul id="plist" class="plist-dl"></ul>
     </details>
     <details open>
-      <summary>지지대 · 보조물 떼기</summary>
+      <summary>출력 · 떼는 법</summary>
       <ul>
-        <li><b>베이스 외피 앞쪽</b>: 문 위 받침 웹 2개 — 펜치로 가운데를 잡고 옆으로 꺾으면 아래쪽 목에서 부러집니다(약 2 N). 남은 돌기는 줄로. 문에 가려지는 면입니다.</li>
-        <li><b>바닥 트레이</b>: 지지대 · 막 없음. 나사 머리 자리의 천장이 두 단계 브리지로 뽑혀 나사 구멍이 처음부터 뚫려 있습니다.</li>
-        <li><b>얼굴 상자</b>: 후드 안에 서 있는 링 — 부품과 붙어 있지 않으니(0.25 mm 띄움) 들어내면 끝.</li>
-        <li><b>머리 윗판</b>: 지지대 · 막 없음(바닥 트레이와 같은 방식).</li>
-        <li><b>카메라 받침 (M11c 판, 유일한 지지대)</b>: <b>M11e에서는 이 판 대신 위의 P5e(판 + 팔 2, 지지대 없음)를 출력하세요.</b> M11c P5 .hfb에는 지지대가 켜져 있습니다. 작은 가로 나사 구멍은 위쪽을 45°로 뾰족하게 만들어 그 안에는 지지대가 생기지 않도록 했습니다(첫 출력에서 확인해 주세요). Ø 11 허브 안과 팔 아래의 지지대는 니퍼로 잘라 내고, 기둥이나 팔을 지렛대로 쓰지 마세요.</li>
-        <li><b>서보 데크</b>: P1 옆 홈에 들어가는 짧은 핀 4개(4 mm)는 지지대 없이 뽑힙니다. 아래쪽이 0.3 mm쯤 처져도 홈 여유가 0.7 mm라 괜찮고, 거칠면 줄로 살짝.</li>
-        <li><b>디스플레이 프레임 (새 부품)</b>: 지지대 · 보조물 없음. 앞면(모듈이 닿는 면)을 베드에 — 스터드 구멍 4개 위 1.1 mm 바닥은 짧은 브리지라 그대로 나옵니다. 반원 홈 안쪽이 거칠면 받침 기둥에 끼우기 전에 줄로 살짝.</li>
+        <li><b>지지대는 모든 판에서 끔</b>. 형상(45° 윗면, 세로 구멍)으로 지지대 없이 뽑히게 만들었습니다.</li>
+        <li><b>바닥 보조물</b>: P5k · P7k · P9k · P11k는 브림(작은 조각이 넘어지지 않게), 나머지는 스커트입니다. 브림은 손톱이나 칼로 떼고 가장자리를 다듬습니다.</li>
+        <li><b>파일럿 구멍은 넓히지 마세요</b>. 드릴로 키우거나 칠로 메우면 나사가 물릴 자리가 없어집니다. 나사는 머리가 닿으면 멈추세요(더 조이면 PLA 나사산이 뭉개집니다).</li>
+        <li><b>외피 앞쪽(P1k)</b>: 앞 패널 나사 4곳 뒤의 둥근 보스는 윗면이 45°라 뒤집어 출력해도 지지대가 필요 없습니다.</li>
       </ul>
     </details>
     <details>
-      <summary>물리 검토 — 떼는 힘 · 층 방향 · 나사 길이</summary>
+      <summary>칠하기 (흰 PLA → 색)</summary>
+      <ul id="paint"></ul>
       <ul>
-        <li><b>가정</b>: PLA 강도 층 방향 40 MPa, 층 사이(접착) 15 MPa — 오래된 프린터를 생각해 공개 값의 낮은 쪽. 펜치로 지지대를 뗄 때 보통 20 N, 세게 40 N. 보 공식(σ = M / W) 손계산이라 위험 순위를 정하는 용도이고, <b>실물 검증은 아닙니다</b>.</li>
-        <li><b>지지대를 떼도 부품이 견디는가</b>: 가장 약한 곳은 카메라 받침의 디스플레이 기둥(Ø 5.6, 16 mm) — 40 N에 안전율 2.1(그래서 니퍼로 자르라는 안내). 팔은 7.2, 카메라 포켓 바닥 12.7.</li>
-        <li><b>보조물이 부품보다 먼저 부러지는가</b>: 문 위 웹의 목은 외피 벽보다 32배 약하고, 바닥 웹의 목은 받침보다 19배 약합니다 — 부러지면 목에서 부러집니다.</li>
-        <li><b>층 방향이 바뀐 부품</b>: 요크를 바닥판이 아래로 세워 뽑으면 층이 다리를 가로지르지만, 관절 토크로 다리에 걸리는 응력은 0.4 MPa(서보가 막혀 1.4 N·m를 낼 때 3.1 MPa)라 안전율 4.8 이상. 머리 윗판 나사 기둥 9.3, 안테나 소켓은 막대(Ø 4)가 먼저 부러져 윗판을 보호합니다.</li>
-        <li><b>M9에서 찾은 실제 오류도 고쳤습니다</b>: 서보 데크의 P1 나사 보스 벽 0.15 mm, Pi 레일 받침 인서트가 받침 끝을 뚫고 아래로 1.2 mm 나옴, 레일 나사 머리 홈 벽 0.05 mm, 귀 · 어깨판 출력 방향이 뒤집혀 있었음, 안테나 막대 출력 파일이 8 mm 짧았음, 외피 고정 나사 M3 × 12는 인서트에 닿지 않음(→ M3 × 18), 레일 나사 M2.5 × 8은 OpenCR 헤더까지 내려감(→ × 5).</li>
-      </ul>
-      <div id="physics"></div>
-    </details>
-    <details>
-      <summary>PLA로 다시 설계한 원칙</summary>
-      <ul>
-        <li><b>지지대는 형상으로 없앰</b> — 오버행 45° 이내(보강 · 코벨 · 모따기), 긴 가로 슬롯 대신 세로 슬롯, 브리지 25 mm 이하. 꼭 필요하면 부품보다 약한 목을 가진 보조물로.</li>
-        <li><b>휘는 부품 없음</b> — 스냅핏 · 걸쇠 · TPU 부품을 나사 · 돌리는 버튼 · 단단한 부싱으로 바꿈 (PLA는 휘면 부러짐).</li>
-        <li><b>나사 구멍은 나사 규격대로</b> — 나사가 물리는 구멍: M3 Ø 2.7, M2 Ø 1.7(인서트 없음, 나사가 직접 나사산을 냄). 나사가 지나가는 구멍: M2 Ø 2.4, M2.5 Ø 2.8, M3 Ø 3.4(머리 받침 포함). 머리가 닿으면 멈추세요 — 세게 조이면 PLA 나사산이 뭉개집니다.</li>
-        <li><b>압입은 크러시 리브로</b> — 0.15 mm 리브가 깎이며 들어가 링이 쪼개지지 않음 (피벗 캡).</li>
-        <li><b>층 방향</b> — 하중이 큰 곳은 층을 따라가게(안테나 막대는 눕혀서, 카메라 받침 팔은 층 방향), 층을 가로지르는 곳은 응력을 계산해 확인(요크 다리).</li>
-        <li><b>열</b> — PLA는 55–60 °C에서 물러짐. 서보 · Pi 주변은 큰 힘을 받지 않게 했고 통풍구를 둠. 차 안 · 직사광선 보관 금지. 30분 연속 동작 후 온도 확인은 <b>아직 안 함</b>.</li>
-      </ul>
-    </details>
-    <details>
-      <summary>칠하기 (흰 PLA → RC3 색)</summary>
-      <ul>
-        <li><b>색</b>: 크림 — 베이스 외피 · 배터리 문 · 얼굴 상자 · 머리 윗판 · 카메라 받침 · 요크 · 어깨판 / 다크 그레이 — 바닥 트레이 · 서보 데크 · Pi 레일 · 피벗 캡 · 안테나 막대 · 문 버튼 / 올리브 — 안테나 잎 · 귀 · 턴테이블 링 · 케이블 부싱 / 검정 — 앞 패널.</li>
-        <li><b>칠하지 않음</b>: 얼굴 테 · 라이트 띠 · 디스플레이 프레임(디스플레이 뒤라 보이지 않음) — 흰 PLA가 빛을 퍼뜨립니다(밝기는 실물에서 확인).</li>
-        <li><b>순서</b>: 지지대 · 보조물 떼기 → 400방 사포 → 플라스틱용 프라이머 → 아크릴 스프레이를 얇게 2–3번 → 무광 클리어.</li>
-        <li><b>칠하지 말고 가릴 곳</b>(도막 0.05–0.1 mm만큼 빡빡해짐): 나사 구멍, 요크 허브 구멍과 피벗 캡 축 · 크러시 리브, 배터리 슬레드가 미끄러지는 면과 문 테두리, 안테나 소켓 · 막대 끝, 어깨판이 서보에 닿는 면, 외피와 바닥 트레이가 맞닿는 테두리.</li>
-        <li>안쪽 부품(서보 데크 · Pi 레일)은 보이지 않으니 칠하지 않아도 됩니다. 12V · POWER · SD 각인은 두껍게 칠하면 메워지니, 칠한 뒤 검은 먹선으로 채우면 잘 보입니다.</li>
+        <li><b>순서</b>: 브림 떼기 → 400방 사포 → 플라스틱용 프라이머 → 아크릴 스프레이를 얇게 2–3번 → 무광 클리어.</li>
+        <li><b>칠하지 말고 가릴 곳</b>(도막 0.05–0.1 mm만큼 빡빡해짐): 모든 나사 구멍과 파일럿, 요크 허브 자리, 허브 캡 받침의 돌기와 덮개 안쪽 홈, 귀 뒤 돌기와 패드의 홈, 안테나의 D자 끝과 윗판의 D자 구멍, 배터리 슬레드가 미끄러지는 면과 문 테두리, 어깨판이 서보에 닿는 면, 외피 두 쪽과 바닥 트레이가 맞닿는 테두리.</li>
+        <li>안쪽 부품(서보 데크 · Pi 기둥 · 이음부 보관대)은 보이지 않으니 칠하지 않아도 됩니다.</li>
       </ul>
     </details>
     <details>
       <summary>조립 순서 · 나사</summary>
       <ul>
-        <li>순서와 단계별 나사 · 케이블은 <a href="assembly.html">조립 설명서</a> 탭(26단계)에 CAD 조립체 그대로 있습니다. 외피 없이 끝까지 조립 · 배선 · 점검한 뒤 외피를 맨 마지막에 닫습니다.</li>
-        <li>디스플레이 프레임 → 모듈: <b>M2 × 3 렌치볼트 4개</b>, 살짝만(황동 스터드에 약 1.7 mm 물림, 나사 머리 밑 바닥 1.1 mm).</li>
-        <li>카메라 케이블은 받침 오른쪽 구멍이 아니라 <b>왼쪽 디스플레이 창</b>으로 뺍니다(오른쪽 구멍 뒤 0.35 mm에 P4가 있음). 케이블 타이는 어깨판 클립 홈으로 통과시켜 묶습니다.</li>
+        <li>순서와 단계마다의 부품 · 나사 · 케이블은 <a href="assembly.html">조립 설명서</a> 탭(32단계)에 같은 M12 CAD 조립체로 있습니다. 나사 이름은 디바이스마트 영수증의 제품명 그대로입니다.</li>
+        <li><b>배선 먼저</b>: OpenCR의 커넥터 4개를 먼저 꽂고, Pi와 서보 P2 · P3 · P4는 책상 위에서 케이블을 다 꽂은 뒤 자리에 답니다. 외피 두 쪽은 맨 마지막, 허브 캡 덮개는 전원을 켜 본 뒤에 끼웁니다.</li>
       </ul>
     </details>
-    <p class="sub">판마다의 예상 시간 · 무게는 Cubicreator4가 슬라이스한 뒤 보여 준 값입니다(10판 합계 약 40.1시간 · 388 g). 부품별 값은 PrusaSlicer 해석값(참고용)입니다. 미리보기 색은 칠한 뒤의 RC3 색입니다. 실물 출력 · 칠 · 조립 · 결선 · 발열은 <b>검증 전</b>입니다.</p>
+    <p class="sub">판마다의 예상 시간 · 무게는 Cubicreator4가 슬라이스한 뒤 보여 준 값입니다. 미리보기 색은 칠한 뒤의 색입니다. 실물 출력 · 칠 · 조립 · 결선 · 발열은 <b>검증 전</b>입니다.</p>
     <p class="sub">드래그: 회전 · 휠: 확대 · 우클릭: 이동 · 흰 사각형 = Cubicon 베드 240 × 190 mm</p>
   </aside>
   <div id="view"><div id="status" role="status">STL을 불러오는 중…</div></div>
@@ -259,112 +245,47 @@
 <div id="infoOverlay" class="overlay" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
     <div class="sheet-hd"><h2 id="infoTitle">기준 부품 · 전원 안내</h2><button type="button" class="close" data-close="infoOverlay" aria-label="닫기">✕</button></div>
-    <h3>M12 (2026-12-08) — 받은 키트와 가진 부품만으로, 배선 먼저, 모터 허브 캡</h3>
+    <p>이 사이트의 3D 모델 · 출력 도면 · 조립 설명서는 모두 <b>M12</b>(2026-12-08) 하나를 기준으로 합니다.</p>
+    <h3>M12 — 받은 키트와 가진 부품만으로</h3>
     <ul>
-      <li><b>쓰는 것</b>: 디바이스마트 키트(나사 · 육각 렌치 · PH0 드라이버 · 실리콘 고무발 · 벨크로 타이 · 열수축 튜브 · LB-012 · 점퍼 · OV9726 카메라 · USB 연장 · 업앵글 어댑터)와 이미 가진 2XL430 4개 + X3P 케이블, OpenCR, <b>Raspberry Pi 3 B+</b>, Waveshare 1.9인치, 12 V 어댑터, 충전기. <b>접착제 · 납땜 · 테이프 · 케이블 타이 · 스탠드오프 없음</b>.</li>
-      <li><b>구멍 두 종류</b>: 통과 구멍은 나사가 쑥 들어가는 것이 맞습니다(나사는 서보 · 보드의 금속 나사산에 물림). <b>파일럿 구멍</b>(나사가 플라스틱을 깎으며 들어감)은 M11에서 너무 커서 M2 1.7 → <b>1.4</b>, M2.5 2.2 → <b>1.9</b>, M3 2.7 → <b>2.4</b>로 줄였습니다. 임시값이라 <b>파일럿 게이지(P0k)</b>를 먼저 뽑아 키트 나사로 시험합니다.</li>
-      <li><b>없는 부품 대신</b>: 황동 스탠드오프 → 출력 Pi 기둥 4개, 스모크 아크릴 + 마스크 + 폼 → 출력 얼굴 판(렌즈 통 일체), 접착한 안테나 → 한 몸 안테나를 윗판 밑에서 M2 × 6 하나로, 케이블 타이 → 눌러 끼우는 클립과 벨크로 조각.</li>
-      <li><b>모터 허브 캡</b>: 요크 다리의 힌지 나사 3개 밑에 0.8 mm 받침을 깔아 나사로 고정하고, 덮개는 귀처럼 90° 돌려 끼웁니다. 나사 머리가 안 보이고, 당겨도 빠지지 않습니다(압입 · 접착 없음). 받침 두께만큼 나사가 혼에 덜 들어갑니다(약 2.1 mm).</li>
-      <li><b>배선 먼저</b>: 커넥터는 덮이기 전에 꽂습니다 — OpenCR 4곳을 먼저, Pi는 책상 위에서 다 꽂고 데크 밑에, 서보 P2 · P3 · P4는 책상 위에서 X3P 두 개를 꽂고 요크에. 손가락 통로 검사(단순 모형)로 M11e 순서 12/20 → <b>M12 순서 20/20</b>.</li>
-      <li><b>확인 안 된 것</b>: 실물 출력 · 조립 · 배선은 아직 없습니다. Pi 5 V 전원 리드와 OpenCR↔Pi USB 케이블(90°)은 키트에 없습니다. 점퍼 · 카메라 케이블 길이, 고무발 접착면은 실물 확인이 필요합니다.</li>
+      <li><b>쓰는 것</b>: 디바이스마트 키트(나사 · 육각 렌치 · PH0 드라이버 · 실리콘 고무발 · 벨크로 타이 · 열수축 튜브 · LB-012 · 점퍼 · OV9726 카메라 · USB 연장 · 업앵글 어댑터)와 이미 가진 2XL430 4개 + X3P 케이블, OpenCR, <b>Raspberry Pi 3 B+</b>, Waveshare 1.9인치 디스플레이, 12 V 어댑터, 충전기. <b>접착제 · 납땜 · 테이프 · 케이블 타이 · 스탠드오프 없음</b>.</li>
+      <li><b>구멍 두 종류</b>: 통과 구멍은 나사가 쑥 들어가는 것이 맞습니다(나사는 서보 · 디스플레이의 금속 나사산에 물림). <b>파일럿 구멍</b>은 나사가 플라스틱을 깎으며 들어가는 구멍으로 M2 Ø 1.4 · M2.5 Ø 1.9 · M3 Ø 2.4입니다. 플라스틱에 직접 박히는 나사 44개 모두 3 mm 이상 물리고 끝이 구멍 바닥에 닿지 않습니다(CAD 계산). 크기는 임시값이라 <b>파일럿 게이지(P0k)</b>를 먼저 뽑아 키트 나사로 시험합니다.</li>
+      <li><b>없는 부품 대신 출력 부품</b>: 황동 스탠드오프 → Pi 기둥 4개, 스모크 아크릴 + 마스크 + 폼 → 얼굴 판(렌즈 통 일체), 접착하던 안테나 → 한 몸 안테나를 윗판 밑에서 M2x6 하나로, 케이블 타이 → 눌러 끼우는 클립과 벨크로 조각.</li>
+      <li><b>모터 허브 캡</b>: 요크 다리의 힌지 나사 3개 밑에 0.8 mm 받침을 깔아 나사로 고정하고, 덮개는 귀처럼 90° 돌려 끼웁니다. 압입 · 접착 없음. 받침 두께만큼 나사가 혼에 덜 들어갑니다(약 2.1 mm, 금속 최소 1.5 mm 이상).</li>
+      <li><b>배선 먼저</b>: 커넥터는 덮이기 전에 꽂습니다. OpenCR 4곳을 먼저, Pi는 책상 위에서 다 꽂고 데크 밑에, 서보 P2 · P3 · P4는 책상 위에서 X3P 두 개를 꽂고 요크에. 손가락 통로 검사(단순 모형)로 20/20.</li>
+      <li><b>출력</b>: 다시 뽑을 판 10개(파일럿 게이지 포함, .hfb는 출력 도면 탭). 서보 데크 · 요크 3 · 배터리 슬레드 · 문 버튼 · 앞 패널 · 케이블 부싱 · 턴테이블 링 · 디스플레이 프레임 · 귀 2 · 이음부 보관대는 M11 때 출력한 것을 그대로 씁니다(형상 같음 확인).</li>
     </ul>
-    <h3>M11e (2026-11-17 · 11-18) — 디바이스마트 부품으로, 모든 부품을 나사로, 지지대 없이</h3>
-    <ul>
-      <li><b>11-18 · 부품이 정말 붙는지, 산 나사만으로</b>: 모든 부품을 완성 자세에서 여섯 방향으로 밀어 보는 검사(check_retention.py)로 다시 확인했습니다. <b>피벗 캡은 없앴습니다</b>(압입 캡은 빠지고, 나사로 잡은 캡은 나사가 보여서) — 요크의 허브는 서보 혼 둘레의 M2 × 6 네 개가 보이는 원형 그대로이고, 받침 팔의 패드도 같은 모양입니다. <b>귀는 나사 없이 돌려 끼웁니다</b>(귀 뒤 돌기 2개 → 패드 구멍의 홈, 90° 돌림). 카메라 보드는 디스플레이와 같은 <b>M2 × 3</b>, 받침 판 → 팔은 M2 × 6, 앞 패널은 외피 공기 구멍에 M2.5 × 6 — <b>모두 11-13에 산 나사 수량 안</b>입니다. 남은 접착은 안테나 막대 · 잎뿐입니다.</li>
-      <li><b>11-18 · 디스플레이 플러그</b>: Waveshare 커넥터는 눕혀 꽂는(측면) GH1.25입니다. 플러그를 기판 뒷면에 눕혀 왼쪽에서 꽂고, 선은 디스플레이 프레임의 왼쪽 홈으로 나와 받침판 왼쪽 구멍으로 뒤로 갑니다(프레임 다시 출력). 쓰지 않는 12 V 어댑터 플러그 그림은 뺐습니다.</li>
-      <li><b>11-18 · 지지대 없이</b>: 카메라 받침을 <b>판 + 팔 2개</b>로 나눠 다시 출력할 판 4개 모두 지지대 없음(Cubicreator .hfb).</li>
-      <li><b>카메라</b>: 품절된 Adafruit 5733 대신 디바이스마트 <b>OV9726 USB 모듈</b>(기판 30 × 25 mm, 판매처 도면). 디스플레이 아래가 25.6 mm뿐이라 보드를 90° 돌려 세우고, <b>얼굴 상자를 위로 5.4 mm 키우고 디스플레이를 5.6 mm 올렸습니다</b>. (먼저 얼굴 바닥 아래에 주머니를 내 봤지만, 목 요크가 바닥 1 mm 아래에 있어 모든 자세에서 부딪혀 버렸습니다.) 받침의 기둥 4개에 <b>M2 × 3 십자 둥근머리</b>로 보드 가장자리의 반원 홈 4곳을 눌러 고정합니다. 케이블은 보드 뒷면 5핀 소켓에서 받침판 왼쪽 아래의 새 홈으로 바로 뒤로 나가 예전 길(왼쪽 어깨 → 척추 → Pi 업앵글 어댑터)을 따릅니다.</li>
-      <li><b>디스플레이</b>: 동봉 케이블(20 cm)은 Pi까지 닿지 않아 수-암 점퍼 8개(30 cm)로 잇습니다. 동봉 케이블의 암 끝 8개에 점퍼의 수 끝을 하나씩, 점퍼의 암 끝은 Pi 핀에 하나씩: VCC 17, RST 18, DIN 19, GND 20, DC 22, CLK 23, CS 24, BL 12(21 비움). 이음부 8쌍은 테이프 대신 <b>출력한 보관대</b>에 담고 케이블 타이로 닫습니다.</li>
-      <li><b>전원 두 가지</b>: LB-012를 OpenCR 배터리 단자에 바로 꽂고(연장 케이블 · XT60 · 납땜 없음), <b>12 V 5 A 어댑터</b>는 쓸 때만 왼쪽 벽 DC 잭에 밖에서 꽂습니다. ROBOTIS 매뉴얼: OpenCR은 어댑터와 배터리 사이를 핫스왑으로 전환(UPS). 꽂기 전에는 전원 스위치를 끕니다. 충전은 문 쪽 밸런스 플러그로 YT-0003S.</li>
-      <li><b>다시 출력 (4판, 출력 탭 맨 위 .hfb)</b>: 얼굴 상자(테 일체), 카메라 받침(판 + 팔 2), 앞 패널, 작은 부품(귀 2 · 디스플레이 프레임 · 이음부 보관대 2). 스모크 아크릴은 76 × 62.4 mm로, 마스크도 같이 다시 자릅니다. 나머지는 M11c 그대로 — 출력 탭 맨 위 표.</li>
-      <li>아직 실물로 확인하지 않은 것: <b>카메라 케이블 길이</b>(판매처 미공개, 필요 길이는 아래 검증 표), 보드 실물 치수, LB-012 리드 길이 · 플러그, YT-0003S 플러그, 점퍼 길이. 구매 목록: 디바이스마트 한 곳, 약 12만 원.</li>
-    </ul>
-    <h3>M11d (2026-11-02) — 나사와 케이블을 실제 자리에</h3>
-    <ul>
-      <li><b>케이블</b>: 모든 케이블이 실제 커넥터에서 시작해 실제 커넥터에서 끝납니다. 카메라 케이블은 보드의 4핀 플러그에서, 디스플레이는 동봉 케이블과 점퍼 8개 두 토막으로 나뉘어 어깨판 뒤 이음부에서 만납니다. 조립 설명서에 OpenCR ↔ Pi USB와 OpenCR → P1 버스가 각각 한 단계씩 생겼습니다. 선 색은 구분용입니다.</li>
-      <li><b>나사</b>: 81개 전부를 실제 모양으로 그렸고, 설명서 각 단계에서 자기 구멍으로 들어갑니다. '투시' 버튼으로 안쪽을 볼 수 있습니다.</li>
-      <li><b>구매 규격에 맞춤</b>: 국내에서 바로 살 수 있게 M3 × 18 → M3 × 20, M2.5 × 5 → × 6, M2 × 3 → 십자 둥근머리, 패드 · 어깨판 → 렌치볼트로 바꿨습니다. 배터리는 OpenCR 기본 배터리인 LB-012로 그렸습니다. 출력 부품은 M11c와 같습니다.</li>
-    </ul>
-    <h3>M11c (2026-11-02) — 외피를 맨 마지막에, 나사 구멍 전수 검토</h3>
-    <ul>
-      <li><b>외피 두 쪽</b>: 한 덩어리 외피는 머리가 달린 뒤에는 씌울 수 없어서, 배선 전에 씌워야만 했습니다. 이제 앞뒤 두 쪽(P1 · P10)이 완성된 로봇을 양쪽에서 감쌉니다. 뒤쪽 윗면 슬롯으로 케이블을 꽂은 채 끼웁니다. 나사 6개(바닥 4 · 양옆 2)만 풀면 몸통을 건드리지 않고 다시 열립니다. 양쪽을 닫는 경로를 부품 전체에 대해 시뮬레이션했습니다.</li>
-      <li><b>나사 72개 전수 확인</b>: 구멍마다 축을 따라 머리 자리, 상대 구멍의 지름 · 동심, 물리는 길이, 바닥 닿음, 공구 경로를 ROBOTIS 원본 STEP과 대조했습니다. 남은 문제 0건(CAD 기준, 실물 전).</li>
-      <li><b>찾아서 고친 것</b>: ① 어깨판 나사가 P3의 구멍 없는 자리를 겨누고 있었음 → 실제 구멍(왼쪽)으로, 오른쪽은 P3 홈에 걸리는 핀으로. ② 목 요크를 P3에 올리면 P4 나사 4개에 손이 닿지 않음 → P4를 책상에서 먼저. ③ Pi를 달면 P1 아래 나사에 손이 닿지 않음 → P1 먼저. ④ 5 V 리드 양끝 커넥터가 Ø 6 구멍을 못 지남 → 가장자리까지 트인 홈. ⑤ 카메라 받침의 작은 구멍에 지지대가 참 → 45° 뾰족한 구멍. ⑥ 0.3 mm 막 제거. ⑦ 데크 → 기둥 렌치볼트 머리가 배터리 슬레드에 닿음 → 둥근머리.</li>
-      <li><b>이미 뽑았다면</b>: 꼭 새로 뽑을 것은 외피 두 쪽과 어깨판. P3는 Ø 6 구멍에서 왼쪽 가장자리까지 칼로 4 mm 폭을 트면 그대로 쓸 수 있습니다. Ø 4.0 구멍의 예전 P2 · P1은 M3 인서트가 있어야 나사가 물립니다.</li>
-      <li>아직 실물로 맞춰 본 적은 없습니다: <b>어깨판과 P10을 먼저</b> 뽑아 나사와 틈을 확인하세요. 남은 숙제: 지지대 없는 구멍이 실제로 그렇게 나오는지(P5), 카메라 케이블 실측, 순간접착제 · 압입이 남은 곳(앞 패널, 얼굴 테, 안테나, 피벗 캡).</li>
-    </ul>
-    <h3>M11b (2026-11-02) — P3가 외피에 걸리는 문제, 나사 구멍 규격</h3>
-    <ul>
-      <li><b>P3 서보 데크</b>: 외피 안쪽 나사 보스 4개가 벽에서 4.6 mm, 문 버튼 보스가 6 mm 튀어나와 있었는데 데크는 벽에서 0.5 mm만 떨어져 있어 서로 지나갈 수 없었습니다. 데크 가장자리에 홈 5개(보스에서 0.6 mm 여유)를 냈습니다. 외피를 내리는 시뮬레이션으로 확인했습니다.</li>
-      <li><b>나사 구멍</b>: 예전 Ø 4.0 구멍은 인서트 없이는 M3가 그냥 빠지고, 얼굴 상자의 Ø 1.9는 M2에 거의 물리지 않았습니다. 이제 인서트 없이 나사가 직접 물립니다: <b>M3 Ø 2.7</b>(OpenCR 받침 4 · 기둥 6 · 외피 보스 4 · 문 버튼 1), <b>M2 Ø 1.7</b>(얼굴 상자 보스 4). 머리가 닿으면 멈추세요.</li>
-      <li><b>다시 뽑을 판</b>: P1 외피 · P2 바닥 트레이 · P3 서보 데크 · P4 얼굴 상자. P5–P9는 그대로. 실물 끼워 맞춤은 아직 확인 전이니 <b>P3 먼저</b> 뽑아 보세요.</li>
-      <li><b>아직 남은 문제</b>: 지지대가 막는 작은 구멍, 조립 순서(배터리 · microSD · 5 V 리드 등)는 하나씩 고치는 중입니다.</li>
-    </ul>
-    <h3>M11 + 납땜 없는 얼굴 (2026-10-30) — 지금 출력 중인 M11 부품 그대로</h3>
-    <ul>
-      <li><b>출력한 M11 부품은 그대로</b>: 이 리비전(mech_M11_face)으로 다시 만든 부품을 M11과 비교했더니 모두 같습니다(받침은 파일까지 같음). <b>새로 뽑을 부품은 디스플레이 프레임 1개</b>(5.9 g, Cubicreator 1시간 17분, 지지대 없음) — 출력 도면 탭 P9 판(.hfb)에 들어 있습니다.</li>
-      <li><b>디스플레이</b>: Adafruit 5394는 1 × 11 핀을 납땜해야 하고, 납땜 없는 EYESPI 플렉스 케이블은 50 / 100 / 200 mm(판매처에 따라 250 mm)뿐이라 관절 4개를 지나는 37–41 cm에 못 미칩니다. 그래서 <b>Waveshare 1.9인치 모듈</b>(같은 170 × 320 IPS): 뒷면 황동 스터드 4개에 프레임을 <b>M2 × 3</b>으로 조이고, 프레임을 M11 받침의 기둥 4개에 밀어 끼웁니다.</li>
-      <li><b>디스플레이 케이블</b>: 동봉 20 cm(필요 15.3 cm, 왼쪽 어깨 클립 옆 이음부까지) + 수-암 점퍼 30 cm 8개(필요 26.1 cm). 핀: VCC 17, GND 20, DIN 19, CLK 23, CS 24, DC 22, RST 18, BL 12.</li>
-      <li><b>카메라 케이블 길이</b>: Adafruit는 동봉 케이블 길이를 공개하지 않습니다. 제품 사진(USB-A 12 mm · 기판 25 mm로 축척)으로 잰 값은 <b>약 43 cm(40–46)</b>. M11에서는 <b>44–52 cm</b>가 필요합니다(관절 전체 범위, CAD 추정) → <b>먼저 재 보세요</b>. 52 cm 이상이면 그대로, 44–52 cm이면 USB 연장 20 cm를 베이스 2층에 추가, 그보다 짧으면 더 긴 케이블이 필요합니다.</li>
-      <li><b>M11에서 찾은 문제 (출력 부품은 그대로 두고 배선으로 해결)</b>: 받침의 카메라 케이블 구멍 뒤 0.35 mm에 P4 앞면이 있어 케이블이 나가지 못합니다 → 카메라 케이블도 <b>왼쪽 디스플레이 창</b>으로 뺍니다. 어깨판 클립 홈은 어깨판 나사 머리로 차 있습니다 → 케이블은 클립 <b>옆에 케이블 타이</b>로 묶습니다.</li>
-      <li>CAD 검사: 간섭 없음, 프레임 나사 4/4(1.9 mm 물림), 3,502자세 충돌 0, 최대 토크 0.196 N·m(70 %), 넘어짐 여유 39.7 / 29.2 mm, 1,033 g. 카메라 · 디스플레이 케이블 중심선은 부품과 겹치지 않음(M11은 최대 11.5 mm 관통). <b>아직 FAIL</b>: 남는 길이를 휘게 그린 케이블이 최대 1.5 mm 겹침 — 실물에서는 묶는 위치로 정리. 실물 조립 · 배선은 아직 안 해 봤습니다.</li>
-    </ul>
-    <h3>M11 (2026-10-28) — 실제로 꽂히는 배선 기준으로 베이스 재설계</h3>
-    <ul>
-      <li><b>2XL 케이블</b>: 베이스 모터(P1)를 회전축 기준 90° 돌려(출력축은 그대로라 움직임은 같음) 커넥터를 척추 케이블 구멍 옆으로 옮겼습니다. 그래서 OpenCR → P1 → P2 → P3 → P4를 <b>서보마다 1개씩 들어 있는 X3P 180 mm 4개</b>로 잇습니다(필요 최대 163 mm). M10은 300 mm 리드가 필요했습니다.</li>
-      <li><b>USB (꺾임 부품을 명시)</b>: 웹캠은 Pi 뒤쪽 USB에 꽂은 <b>업앵글 USB-A 어댑터 1개</b>(예: Pro Signal PSG91064, 28 × 17 × 34 mm)에 위에서 꽂습니다. OpenCR ↔ Pi는 <b>양끝 90° 케이블 1개</b>(micro-B는 케이블이 위로, USB-A는 케이블이 앞으로, 둘 다 눕혀서). 일자 플러그만 쓰면 베이스가 약 22 mm 넓어집니다(142 mm).</li>
-      <li><b>Raspberry Pi 3 B+</b>: 라즈베리파이 <b>공식 도면</b>(RP-008336-DS-1)의 부품 배치와 40핀 좌표 그대로(높이는 일반값). Pi는 데크 아래에 M2.5 × 20 스탠드오프 4개로 매답니다.</li>
-      <li><b>꽂기 검사</b>: 베이스 안 플러그 11개를 실제 크기로 그리고, 조립 단계마다 손으로 밀어 넣을 길이 비어 있는지 확인 — 11/11 통과. OpenCR micro-USB는 오른쪽 벽 아래 창으로 꽂습니다.</li>
-      <li>CAD 검사(M11): 간섭 없음, 관절 범위 2,633자세 충돌 0, 동작 10개 통과, 최대 토크 0.185 N·m(66 %), 넘어짐 여유 39.7 / 30.1 mm. 베이스 120 × 110 mm(앞으로 7 mm). <b>실물 배선 · 출력은 검증 전</b>, 플러그 크기는 판매 정보의 일반값입니다.</li>
-      <li>실측이 필요한 것: OpenCR 배터리 커넥터 종류, 웹캠 케이블 길이(약 45 cm 필요)와 USB 플러그 길이(33 mm 이하), 90° 케이블의 꺾임 방향, Pi 단자 높이.</li>
-    </ul>
-    <h3>M10 PLA (2026-10-27) — 지지대를 떼도 부러지지 않게 전부 재검토</h3>
-    <ul>
-      <li>31조각 중 <b>카메라 받침 1개만 지지대</b>(M11e부터는 받침을 판 + 팔 2개로 나눠 지지대 0개). 나머지는 45° 보강 · 코벨 · 세로 슬롯 · 출력 방향 변경으로 지지대 없이 출력되고, 긴 브리지 세 곳은 함께 출력해 떼어 내는 보조물(부품보다 약한 목)로 받칩니다.</li>
-      <li>떼는 힘 · 층 방향 하중 · 나사 길이를 손계산으로 확인(PLA 층 방향 40 MPa, 층 사이 15 MPa 가정): 가장 약한 곳이 안전율 2.1. M9의 실제 오류(서보 데크 보스 벽 0.15 mm, 레일 받침 인서트 돌출, 귀 · 어깨판 방향, 안테나 막대 길이, 외피 나사 M3 × 12 → × 18 등)도 고쳤습니다. 자세한 건 출력 도면 탭.</li>
-      <li>새 탭 <b>조립 설명서</b>: 레고 설명서처럼 20단계로, 단계마다 넣을 부품 · 나사 개수와 들어가는 방향을 CAD 조립체 그대로 보여 줍니다.</li>
-      <li>3D 모델: 오른쪽 드래그로 위아래 · 좌우 이동, 키보드 방향키로 이동, Shift+방향키로 돌리기.</li>
-    </ul>
-    <h3>M9 PLA (2026-10-26) — 보드를 모터 아래로, 베이스를 작게</h3>
-    <ul>
-      <li>베이스 <b>137 × 152.5 mm → 120 × 103 mm</b> (책상 면적 41 % 감소). 대신 층이 생겨 높이가 47.5 → 93.5 mm, 모든 관절이 46 mm 올라갔습니다.</li>
-      <li>층 구조: <b>바닥 OpenCR → 레일 위 Raspberry Pi → 서보 데크 위 베이스 모터(P1) + 배터리 슬레드</b>. 외피는 위에서 씌우고 바닥에서 나사 4개.</li>
-      <li>모든 출력 부품을 <b>흰 PLA</b>로(칠은 나중에), 학교 <b>Cubicon Single Plus</b>(베드 240 × 190 × 200 mm)에서 <b>하나씩 따로</b> 출력 — 22개 파일 · 31개 조각, 모두 베드에 들어감. 자세한 건 출력 도면 탭.</li>
-      <li>CAD 검사(M9 기준): 부품끼리 간섭 없음, 소프트 리밋 안 3,502개 자세 충돌 0, 기본 동작 10개 충돌 0, 최대 중력 토크 0.185 N·m(상한 0.28의 66 %), 정적 전도 여유 최소 27.0 mm. <b>실물 출력 · 조립 · 결선 · 발열은 검증 전</b>입니다.</li>
-    </ul>
-    <h3>배터리 · 전원 — 3S 1500 mAh LiPo, XT60 (2026-10-27 결정)</h3>
+    <h3>전원</h3>
     <dl>
-      <dt>전압</dt>
-      <dd><b>3S 11.1 V</b> (완충 12.6 V). 2XL430-W250의 입력 범위는 6.5–12.0 V, 권장 11.1 V이고, ROBOTIS TurtleBot3도 같은 계열(XL430)을 3S로 씁니다. 완충 직후 12.6 V는 표기 상한보다 조금 높으니 첫 충전 뒤 서보 상태를 확인하세요.</dd>
-      <dt>배터리 칸</dt>
-      <dd>최대 <b>90 × 35 × 30 mm</b>(M11) — 흔한 3S 1500 mAh 팩(71–88 × 33–35 × 22–27 mm, 판매 목록 기준)이 들어갑니다. 왼쪽 벽 문(높이 34 mm)으로 슬레드째 꺼냅니다. 사기 전에 팩 크기를 이 칸과 비교하세요.</dd>
-      <dt>XT60</dt>
-      <dd>팩의 XT60을 문 쪽 포켓에서 OpenCR 배터리 단자로 가는 피그테일(14 AWG, 약 150 mm로 잘라 슬레드를 빼도 연결이 유지)에 꽂습니다. OpenCR 배터리 커넥터 종류는 보드에서 확인 필요.</dd>
-      <dt>방전 한계</dt>
-      <dd>셀당 3.5 V(팩 10.5 V) 아래로 쓰지 않도록, OpenCR에서 입력 전압을 읽어 멈추게 하는 것을 권장합니다 (아직 구현 안 함).</dd>
-      <dt>어댑터 전원</dt>
-      <dd>왼쪽 벽 아래 <b>DC 잭 구멍 = OpenCR 자체 DC 잭</b>이라 12 V 어댑터를 배선 없이 바로 꽂습니다(ROBOTIS SMPS 12 V 5 A 규격, 플러그 크기는 확인). OpenCR <b>전원 스위치</b>도 바로 옆 슬롯으로 누릅니다. 배터리와 어댑터를 함께 꽂았을 때의 전환 동작은 실물에서 확인하세요.</dd>
-      <dt>Pi 전원</dt>
-      <dd>OpenCR 5 V 출력(5267-02A, 최대 4 A) → Pi GPIO 2 · 4번(5 V) · 6번(GND) 핀, 직접 만드는 리드(Molex 5264-02 → 1 × 3 듀폰). micro-USB 소켓은 비워 둡니다(Pi 입력 퓨즈를 거치지 않음).</dd>
+      <dt>배터리</dt>
+      <dd><b>LB-012 리튬폴리머 11.1 V 1800 mAh</b>(키트)를 OpenCR 배터리 단자에 바로 꽂습니다(연장 케이블 · XT60 · 납땜 없음). 배터리 칸 벽과 문이 팩을 잡습니다. 2XL430-W250의 입력 범위는 6.5–12.0 V이고 완충 직후는 12.6 V라 표기 상한보다 조금 높으니, 첫 충전 뒤 서보 상태를 확인하세요.</dd>
+      <dt>어댑터</dt>
+      <dd><b>12 V 5 A 어댑터</b>는 쓸 때만 왼쪽 벽 DC 잭(OpenCR 자체 잭)에 밖에서 꽂습니다. ROBOTIS 매뉴얼에 따르면 OpenCR은 어댑터와 배터리 사이를 전환합니다. 꽂기 전에 전원 스위치를 끄세요. 둘을 함께 꽂았을 때의 동작은 실물에서 확인이 필요합니다.</dd>
       <dt>충전</dt>
-      <dd>LiPo는 꺼내서 LiPo 안전 백 안에서 3S 밸런스 충전기로 충전하세요. 로봇 안에서 충전하지 않습니다.</dd>
+      <dd>문 쪽 밸런스 플러그로 충전기(YT-0003S)에 연결합니다.</dd>
+      <dt>Pi 전원</dt>
+      <dd><b>정해지지 않음</b>: 키트에 OpenCR → Pi 5 V 리드가 없습니다. (가) OpenCR의 5 V · GND 헤더에서 점퍼 두 쌍으로 Pi 2/4번 · 6/9번 핀 — ROBOTIS 핀맵과 전류 한도를 아직 확인하지 않음, (나) 책상에서 쓸 때 Pi의 micro-USB에 휴대폰 충전기. 어느 쪽이 있는지 알려 주세요.</dd>
     </dl>
-    <h3>색 · 출력</h3>
-    <ul>
-      <li>모든 부품을 <b>흰 PLA</b>로 뽑고 <b>RC3 원래 색으로 칠합니다</b>: 크림(외피 · 머리 · 요크 · 어깨판), 다크 그레이(바닥 · 프레임 · 캡), 올리브(잎 · 귀 · 턴테이블 링), 검정(앞 패널). 얼굴 테와 라이트 띠는 칠하지 않아 빛이 퍼지게 둡니다. 3D 모델은 칠한 뒤 모습입니다.</li>
-      <li>칠하는 순서와 가려야 할 면(인서트 · 끼워맞춤 · 미끄러지는 면)은 출력 도면 탭의 "칠하기"에 있습니다.</li>
-    </ul>
     <h3>모델링 기준 부품</h3>
     <dl>
       <dt>디스플레이</dt>
-      <dd><b>Adafruit 1.9" 320 × 170 IPS TFT (ST7789)</b>, 제품 5394. 표시 영역 42.72 × 22.70 mm, 보드 57.2 × 36.6 × 5.2 mm, 장착 구멍 52.0 × 31.7 mm. Pi에서 SPI로 구동. 2 mm 스모크 아크릴판 · 0.2 mm 검은 마스크 뒤.</dd>
+      <dd><b>Waveshare 1.9인치</b> 170 × 320 IPS 모듈. 뒷면 황동 스터드 4개에 디스플레이 프레임을 스텐 둥근머리 십자볼트 M2x3으로 조이고, 프레임을 카메라 받침의 기둥 4개에 끼웁니다. 동봉 케이블(20 cm)에 수-암 점퍼 8가닥을 이어 Pi 핀으로: VCC 17, RST 18, DIN 19, GND 20, DC 22, CLK 23, CS 24, BL 12. 이음부 8쌍은 출력한 이음부 보관대에 담고 벨크로 조각으로 닫습니다.</dd>
       <dt>카메라</dt>
-      <dd><b>Adafruit Ultra Tiny USB Camera</b>, 제품 5733. 26 × 8 × 10 mm, Ø 6.5 mm 렌즈 구멍. 카메라 쪽은 1 mm 피치 4핀 커넥터이고 동봉된 변환 케이블 끝이 USB-A(길이는 제품 정보에 없음 — 실측). 작은 커넥터 쪽을 베이스에서 위로 통과시키고, USB-A는 Pi 뒤쪽 USB의 업앵글 어댑터에 위에서 꽂습니다.</dd>
+      <dd>디바이스마트 <b>OV9726 USB 카메라 모듈</b>(1MP 720P 42도, 기판 30 × 25 mm, 판매처 도면). 받침의 기둥 4개에 둥근머리 십자볼트 (니켈) M2x8 4개(약 7 mm 물림). 케이블은 받침판 왼쪽 아래 홈 → 왼쪽 어깨 클립 → 척추 → Pi 뒤쪽 USB의 업앵글 어댑터. 케이블이 짧으면 USB 연장 50 cm를 씁니다.</dd>
       <dt>제어 · 모터</dt>
-      <dd>ROBOTIS OpenCR 1.0 (공식 RevH STEP; micro-USB는 STEP에 없어 핀맵 사진으로 배치) + Raspberry Pi 3 Model B+ (공식 도면 RP-008336-DS-1, 높이는 일반값). DYNAMIXEL 2XL430-W250-T 4개 = 관절 6개 (공식 STEP), 데이지 체인 X3P 180 mm 4개.</dd>
-      <dt>이전 모델</dt>
-      <dd>RC3(PETG, A–F 묶음 출력)와 캐릭터 스킨, 책벌레(worm_C4 · B7)는 3D 모델 탭에서 비교용으로 남겨 두었습니다.</dd>
+      <dd>ROBOTIS OpenCR 1.0(공식 RevH STEP; micro-USB는 STEP에 없어 핀맵 사진으로 배치) + Raspberry Pi 3 Model B+(공식 도면 RP-008336-DS-1, 높이는 일반값). DYNAMIXEL 2XL430-W250-T 4개 = 관절 6개(공식 STEP), 서보마다 들어 있는 X3P 180 mm 4개로 데이지 체인.</dd>
     </dl>
+    <h3>색</h3>
+    <ul>
+      <li>모든 부품을 <b>흰 PLA</b>로 뽑고 칠합니다. 3D 모델은 칠한 뒤 모습이고, 부품별 색과 칠하는 순서 · 가릴 곳은 출력 도면 탭의 "칠하기"에 있습니다.</li>
+    </ul>
+    <h3>아직 확인하지 않은 것</h3>
+    <ul>
+      <li>실물 출력 · 조립 · 배선 · 발열은 아직 없습니다. 위의 검사는 모두 CAD 계산입니다.</li>
+      <li>파일럿 게이지 결과, Pi 5 V 전원(위), OpenCR ↔ Pi USB 케이블(micro-USB ↔ USB-A, 옆 공간이 약 8 mm라 90° 플러그로 그림), 고무발 접착면과 크기, 점퍼 길이(머리까지 25 cm 이상 필요), 카메라 케이블 길이(판매처 미공개).</li>
+    </ul>
+    <h3>이전 모델</h3>
+    <p>M9 ~ M11e, RC3, 캐릭터 외형, 책벌레 모델은 2026-12-08부터 사이트에서 내렸습니다(부품 기준이 달라 헷갈리지 않게). 프로젝트 파일과 공개 저장소의 기록에는 남아 있습니다.</p>
   </div>
 </div>
 
@@ -376,6 +297,6 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.overlay').forEach(o => { o.hidden = true; }); });
 </script>
-<script type="module" src="./src/print.js?v=m11e-20261117"></script>
+<script type="module" src="./src/print.js?v=m12only-20261208"></script>
 </body>
 </html>
