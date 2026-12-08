@@ -1,7 +1,7 @@
 {
  "schema": "notifyi.joint_config/1",
  "revision": "mech_M12_kit",
- "generated": "2026-12-08T07:55:32",
+ "generated": "2026-12-08T10:06:48",
  "units": {
   "length": "mm",
   "angle": "deg",
@@ -494,7 +494,8 @@
       "frame": {
        "t": 3.8,
        "screw_L": 3.0,
-       "side_room": 12.5
+       "side_room": 12.5,
+       "screw_head": "pan"
       },
       "plug_side": true
      },
@@ -10292,7 +10293,7 @@
   },
   {
    "link": "head",
-   "mesh": "part/hw_socket_m2x3_d",
+   "mesh": "part/hw_pan_m2x3_d",
    "T": [
     [
      0.0,
@@ -10326,7 +10327,7 @@
   },
   {
    "link": "head",
-   "mesh": "part/hw_socket_m2x3_d",
+   "mesh": "part/hw_pan_m2x3_d",
    "T": [
     [
      0.0,
@@ -10360,7 +10361,7 @@
   },
   {
    "link": "head",
-   "mesh": "part/hw_socket_m2x3_d",
+   "mesh": "part/hw_pan_m2x3_d",
    "T": [
     [
      0.0,
@@ -10394,7 +10395,7 @@
   },
   {
    "link": "head",
-   "mesh": "part/hw_socket_m2x3_d",
+   "mesh": "part/hw_pan_m2x3_d",
    "T": [
     [
      0.0,
@@ -18390,10 +18391,10 @@
    "mass_g": 0.3,
    "p": [
     -24.8,
-    -26.486,
+    -26.882,
     39.245
    ],
-   "source": "M2 x 3 socket head (bought)"
+   "source": "M2 x 3 pan head (bought)"
   },
   {
    "link": "head",
@@ -18401,10 +18402,10 @@
    "mass_g": 0.3,
    "p": [
     20.8,
-    -26.486,
+    -26.882,
     39.245
    ],
-   "source": "M2 x 3 socket head (bought)"
+   "source": "M2 x 3 pan head (bought)"
   },
   {
    "link": "head",
@@ -18412,10 +18413,10 @@
    "mass_g": 0.3,
    "p": [
     -24.8,
-    -26.486,
+    -26.882,
     60.945
    ],
-   "source": "M2 x 3 socket head (bought)"
+   "source": "M2 x 3 pan head (bought)"
   },
   {
    "link": "head",
@@ -18423,10 +18424,10 @@
    "mass_g": 0.3,
    "p": [
     20.8,
-    -26.486,
+    -26.882,
     60.945
    ],
-   "source": "M2 x 3 socket head (bought)"
+   "source": "M2 x 3 pan head (bought)"
   },
   {
    "link": "head",
@@ -20527,7 +20528,7 @@
    ],
    "d": 2.0,
    "L": 3.0,
-   "head": "socket",
+   "head": "pan",
    "washer": false,
    "insert": null,
    "into": "the display's brass M2 stud (2.5 mm thread, soldered on the module)",
@@ -20571,7 +20572,7 @@
    ],
    "d": 2.0,
    "L": 3.0,
-   "head": "socket",
+   "head": "pan",
    "washer": false,
    "insert": null,
    "into": "the display's brass M2 stud (2.5 mm thread, soldered on the module)",
@@ -20615,7 +20616,7 @@
    ],
    "d": 2.0,
    "L": 3.0,
-   "head": "socket",
+   "head": "pan",
    "washer": false,
    "insert": null,
    "into": "the display's brass M2 stud (2.5 mm thread, soldered on the module)",
@@ -20659,7 +20660,7 @@
    ],
    "d": 2.0,
    "L": 3.0,
-   "head": "socket",
+   "head": "pan",
    "washer": false,
    "insert": null,
    "into": "the display's brass M2 stud (2.5 mm thread, soldered on the module)",

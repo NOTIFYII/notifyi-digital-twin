@@ -106,7 +106,12 @@
      "file": "cubicon_plates/P1k_shell_front_pieces/base_shell_front.stl"
     }
    ],
-   "replaces": "P1_shell_front"
+   "replaces": "P1_shell_front",
+   "cubicreator_estimate": {
+    "time_hm": "5:42",
+    "filament_g": 65.5,
+    "source": "Cubicreator4 model information after slicing (2026-12-08)"
+   }
   },
   {
    "plate": "P10k_shell_rear",
@@ -155,7 +160,12 @@
      "file": "cubicon_plates/P10k_shell_rear_pieces/base_shell_rear.stl"
     }
    ],
-   "replaces": "P10_shell_rear"
+   "replaces": "P10_shell_rear",
+   "cubicreator_estimate": {
+    "time_hm": "5:04",
+    "filament_g": 55.13,
+    "source": "Cubicreator4 model information after slicing (2026-12-08)"
+   }
   },
   {
    "plate": "P2k_base_floor",
@@ -204,7 +214,12 @@
      "file": "cubicon_plates/P2k_base_floor_pieces/base_floor.stl"
     }
    ],
-   "replaces": "P2_base_floor"
+   "replaces": "P2_base_floor",
+   "cubicreator_estimate": {
+    "time_hm": "6:13",
+    "filament_g": 63.55,
+    "source": "Cubicreator4 model information after slicing (2026-12-08)"
+   }
   },
   {
    "plate": "P4k_head_face",
@@ -253,7 +268,12 @@
      "file": "cubicon_plates/P4k_head_face_pieces/head_face.stl"
     }
    ],
-   "replaces": "P4_head_face"
+   "replaces": "P4_head_face",
+   "cubicreator_estimate": {
+    "time_hm": "2:41",
+    "filament_g": 29.23,
+    "source": "Cubicreator4 model information after slicing (2026-12-08)"
+   }
   },
   {
    "plate": "P5k_cradle",
@@ -314,7 +334,12 @@
      "file": "cubicon_plates/P5k_cradle_pieces/cradle_arm_R.stl"
     }
    ],
-   "replaces": "P5_camera_cradle"
+   "replaces": "P5_camera_cradle",
+   "cubicreator_estimate": {
+    "time_hm": "3:10",
+    "filament_g": 25.58,
+    "source": "Cubicreator4 model information after slicing (2026-12-08)"
+   }
   },
   {
    "plate": "P7k_strap",
@@ -363,7 +388,12 @@
      "file": "cubicon_plates/P7k_strap_pieces/head_strap.stl"
     }
    ],
-   "replaces": "P7_sled_strap"
+   "replaces": "P7_sled_strap",
+   "cubicreator_estimate": {
+    "time_hm": "1:16",
+    "filament_g": 8.56,
+    "source": "Cubicreator4 model information after slicing (2026-12-08)"
+   }
   },
   {
    "plate": "P8k_flat",
@@ -421,7 +451,12 @@
      "file": "cubicon_plates/P8k_flat_pieces/shoulder_plate.stl"
     }
    ],
-   "replaces": "P8_flat_parts"
+   "replaces": "P8_flat_parts",
+   "cubicreator_estimate": {
+    "time_hm": "1:10",
+    "filament_g": 12.51,
+    "source": "Cubicreator4 model information after slicing (2026-12-08)"
+   }
   },
   {
    "plate": "P9k_small",
@@ -484,7 +519,12 @@
      "file": "cubicon_plates/P9k_small_pieces/antennas_R.stl"
     }
    ],
-   "replaces": "P9_small_parts"
+   "replaces": "P9_small_parts",
+   "cubicreator_estimate": {
+    "time_hm": "1:29",
+    "filament_g": 7.01,
+    "source": "Cubicreator4 model information after slicing (2026-12-08)"
+   }
   },
   {
    "plate": "P11k_caps",
@@ -623,5 +663,12 @@
   "head_ears",
   "joint_keeper"
  ],
- "note": "Only the parts that change against the M11 prints (P0 = the pilot gauge, first); supports OFF on every plate. .hfb: saved from Cubicreator4."
+ "note": "Only the parts that change against the M11 prints (P0 = the pilot gauge, first); supports OFF on every plate. .hfb: saved from Cubicreator4.",
+ "cubicreator_total": {
+  "time_hm": "32:05",
+  "filament_g": 310.3,
+  "plates": 10,
+  "source": "Cubicreator4 model information after slicing (2026-12-08)",
+  "time_h": 32.1
+ }
 }
