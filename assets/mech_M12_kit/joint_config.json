@@ -1,7 +1,7 @@
 {
  "schema": "notifyi.joint_config/1",
  "revision": "mech_M12_kit",
- "generated": "2026-12-08T10:06:48",
+ "generated": "2026-12-08T14:43:21",
  "units": {
   "length": "mm",
   "angle": "deg",
@@ -158,7 +158,11 @@
       "inset_x": 5.0,
       "inset_z": 2.5,
       "L": 6.0,
-      "pilot_d": 1.9
+      "pilot_d": 1.9,
+      "boss": {
+       "r": 2.6,
+       "depth": 3.5
+      }
      }
     },
     "cable_holes": null,
@@ -541,7 +545,8 @@
       "screw_x": 27.4,
       "screw_L": 6.0,
       "teardrop_r": 6.4,
-      "pilot_d": 1.4
+      "pilot_d": 1.4,
+      "pilot_through": true
      },
      "camera_ov9726": {
       "lens": [
@@ -552,7 +557,7 @@
       "aperture_d": 8.0,
       "post_r": 2.2,
       "pilot_d": 1.4,
-      "screw_L": 3.0,
+      "screw_L": 8.0,
       "screw_head": "pan",
       "washer": false,
       "bear_min": 0.3,
@@ -563,7 +568,8 @@
        20.6,
        30.6
       ],
-      "floor_pocket": false
+      "floor_pocket": false,
+      "pilot_through": true
      },
      "face_plate_printed": {
       "window_r": 1.0,
@@ -10462,7 +10468,7 @@
   },
   {
    "link": "head",
-   "mesh": "part/hw_pan_m2x3_d",
+   "mesh": "part/hw_pan_m2x8_d",
    "T": [
     [
      0.0,
@@ -10496,7 +10502,7 @@
   },
   {
    "link": "head",
-   "mesh": "part/hw_pan_m2x3_d",
+   "mesh": "part/hw_pan_m2x8_d",
    "T": [
     [
      0.0,
@@ -10530,7 +10536,7 @@
   },
   {
    "link": "head",
-   "mesh": "part/hw_pan_m2x3_d",
+   "mesh": "part/hw_pan_m2x8_d",
    "T": [
     [
      0.0,
@@ -10564,7 +10570,7 @@
   },
   {
    "link": "head",
-   "mesh": "part/hw_pan_m2x3_d",
+   "mesh": "part/hw_pan_m2x8_d",
    "T": [
     [
      0.0,
@@ -17222,11 +17228,11 @@
   {
    "link": "base",
    "name": "base_shell_front",
-   "mass_g": 70.03,
+   "mass_g": 70.38,
    "p": [
-    2.728,
-    -47.605,
-    63.086
+    2.714,
+    -47.686,
+    62.926
    ],
    "source": "mech_M11c base shell, front half: closes round the wired robot, 2 floor screws (M3 x 18) + the seam's M3 x 6 each side. PLA, print upside down (top on the bed), 6 walls, 15 % gyroid, no support"
   },
@@ -18446,10 +18452,10 @@
    "mass_g": 0.3,
    "p": [
     -20.5,
-    -20.848,
+    -18.773,
     31.1
    ],
-   "source": "M2 x 3 pan head (bought)"
+   "source": "M2 x 8 pan head (bought)"
   },
   {
    "link": "head",
@@ -18457,10 +18463,10 @@
    "mass_g": 0.3,
    "p": [
     -20.5,
-    -20.848,
+    -18.773,
     7.1
    ],
-   "source": "M2 x 3 pan head (bought)"
+   "source": "M2 x 8 pan head (bought)"
   },
   {
    "link": "head",
@@ -18468,10 +18474,10 @@
    "mass_g": 0.3,
    "p": [
     4.5,
-    -20.848,
+    -18.773,
     31.1
    ],
-   "source": "M2 x 3 pan head (bought)"
+   "source": "M2 x 8 pan head (bought)"
   },
   {
    "link": "head",
@@ -18479,10 +18485,10 @@
    "mass_g": 0.3,
    "p": [
     4.5,
-    -20.848,
+    -18.773,
     7.1
    ],
-   "source": "M2 x 3 pan head (bought)"
+   "source": "M2 x 8 pan head (bought)"
   },
   {
    "link": "head",
@@ -18509,11 +18515,11 @@
   {
    "link": "head",
    "name": "cradle_arm_L",
-   "mass_g": 3.98,
+   "mass_g": 3.97,
    "p": [
-    -22.883,
-    9.491,
-    17.682
+    -22.881,
+    9.502,
+    17.686
    ],
    "source": "mech_M11e cradle arm (L): pad on P4's horn axis + flange screwed to the cradle plate. PLA, flange face down, no support"
   },
@@ -18542,11 +18548,11 @@
   {
    "link": "head",
    "name": "cradle_arm_R",
-   "mass_g": 3.98,
+   "mass_g": 3.97,
    "p": [
-    22.883,
-    9.491,
-    17.682
+    22.881,
+    9.502,
+    17.686
    ],
    "source": "mech_M11e cradle arm (R): pad on P4's horn axis + flange screwed to the cradle plate. PLA, flange face down, no support"
   },
@@ -18555,9 +18561,9 @@
    "name": "camera_cradle",
    "mass_g": 17.21,
    "p": [
-    0.45,
-    -13.881,
-    36.166
+    0.454,
+    -13.882,
+    36.174
    ],
    "source": "RC3 camera_cradle (PETG cream, 80.0 x 65.0 x 67.6 mm, horn axis at y=24, z=19, PCD16 N/S/E/W)"
   },
@@ -20355,7 +20361,7 @@
    "head": "socket",
    "washer": false,
    "insert": null,
-   "into": "the shell wall's d 1.9 air hole (the M2.5 cuts its own thread in the 2 mm wall)",
+   "into": "pilot d 1.9 through the shell wall's air hole and a boss behind it (2.4 + 3.5 mm of PLA)",
    "clamps": [
     "base_front_panel"
    ],
@@ -20399,7 +20405,7 @@
    "head": "socket",
    "washer": false,
    "insert": null,
-   "into": "the shell wall's d 1.9 air hole (the M2.5 cuts its own thread in the 2 mm wall)",
+   "into": "pilot d 1.9 through the shell wall's air hole and a boss behind it (2.4 + 3.5 mm of PLA)",
    "clamps": [
     "base_front_panel"
    ],
@@ -20443,7 +20449,7 @@
    "head": "socket",
    "washer": false,
    "insert": null,
-   "into": "the shell wall's d 1.9 air hole (the M2.5 cuts its own thread in the 2 mm wall)",
+   "into": "pilot d 1.9 through the shell wall's air hole and a boss behind it (2.4 + 3.5 mm of PLA)",
    "clamps": [
     "base_front_panel"
    ],
@@ -20487,7 +20493,7 @@
    "head": "socket",
    "washer": false,
    "insert": null,
-   "into": "the shell wall's d 1.9 air hole (the M2.5 cuts its own thread in the 2 mm wall)",
+   "into": "pilot d 1.9 through the shell wall's air hole and a boss behind it (2.4 + 3.5 mm of PLA)",
    "clamps": [
     "base_front_panel"
    ],
@@ -20703,7 +20709,7 @@
     ]
    ],
    "d": 2.0,
-   "L": 3.0,
+   "L": 8.0,
    "head": "pan",
    "washer": false,
    "insert": null,
@@ -20748,7 +20754,7 @@
     ]
    ],
    "d": 2.0,
-   "L": 3.0,
+   "L": 8.0,
    "head": "pan",
    "washer": false,
    "insert": null,
@@ -20793,7 +20799,7 @@
     ]
    ],
    "d": 2.0,
-   "L": 3.0,
+   "L": 8.0,
    "head": "pan",
    "washer": false,
    "insert": null,
@@ -20838,7 +20844,7 @@
     ]
    ],
    "d": 2.0,
-   "L": 3.0,
+   "L": 8.0,
    "head": "pan",
    "washer": false,
    "insert": null,

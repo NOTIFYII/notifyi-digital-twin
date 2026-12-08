@@ -61,7 +61,7 @@
   },
   {
    "plate": "P1k_shell_front",
-   "why": "외피 앞쪽: 바닥 나사 · 걸쇠 보스의 M3 파일럿과 앞 패널 나사 4곳의 M2.5 파일럿이 작아졌습니다(M2 Ø 1.4 · M2.5 Ø 1.9 · M3 Ø 2.4 (게이지로 확정 전 임시값)). 모양은 그대로.",
+   "why": "외피 앞쪽: 바닥 나사 · 걸쇠 보스의 M3 파일럿과 앞 패널 나사 4곳의 M2.5 파일럿이 작아졌습니다(M2 Ø 1.4 · M2.5 Ø 1.9 · M3 Ø 2.4 (게이지로 확정 전 임시값)). 앞 패널 나사 4곳 뒤에 둥근 보스(r 2.6 × 3.5, 윗면 45°)가 생겨 나사가 벽 + 보스에 약 4.8 mm 물립니다(2026-12-08).",
    "pieces": [
     "base_shell_front"
    ],
@@ -108,8 +108,8 @@
    ],
    "replaces": "P1_shell_front",
    "cubicreator_estimate": {
-    "time_hm": "5:42",
-    "filament_g": 65.5,
+    "time_hm": "5:47",
+    "filament_g": 65.86,
     "source": "Cubicreator4 model information after slicing (2026-12-08)"
    }
   },
@@ -277,7 +277,7 @@
   },
   {
    "plate": "P5k_cradle",
-   "why": "카메라 받침 판과 팔: 카메라 보드 기둥 4개와 팔 플랜지의 M2 파일럿이 작아졌습니다(M2 Ø 1.4 · M2.5 Ø 1.9 · M3 Ø 2.4 (게이지로 확정 전 임시값)).",
+   "why": "카메라 받침 판과 팔: 카메라 보드 기둥 4개와 팔 플랜지의 M2 파일럿이 작아졌습니다(M2 Ø 1.4 · M2.5 Ø 1.9 · M3 Ø 2.4 (게이지로 확정 전 임시값)). 카메라 기둥 구멍은 판 뒤까지 뚫렸습니다: 카메라 나사가 M2x8이 되어(약 7 mm 물림) 구멍 바닥에 닿지 않게. 팔 플랜지의 파일럿도 끝까지 뚫렸습니다: M2x6 끝이 막힌 구멍 바닥보다 0.2 mm 더 들어가던 것(2026-12-08).",
    "pieces": [
     "camera_cradle",
     "cradle_arm_L",
@@ -336,8 +336,8 @@
    ],
    "replaces": "P5_camera_cradle",
    "cubicreator_estimate": {
-    "time_hm": "3:10",
-    "filament_g": 25.58,
+    "time_hm": "3:11",
+    "filament_g": 25.57,
     "source": "Cubicreator4 model information after slicing (2026-12-08)"
    }
   },
@@ -665,10 +665,10 @@
  ],
  "note": "Only the parts that change against the M11 prints (P0 = the pilot gauge, first); supports OFF on every plate. .hfb: saved from Cubicreator4.",
  "cubicreator_total": {
-  "time_hm": "32:05",
-  "filament_g": 310.3,
+  "time_hm": "32:11",
+  "filament_g": 310.6,
   "plates": 10,
   "source": "Cubicreator4 model information after slicing (2026-12-08)",
-  "time_h": 32.1
+  "time_h": 32.2
  }
 }
