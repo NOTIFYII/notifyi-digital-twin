@@ -1,0 +1,463 @@
+{
+ "pack": "mech_M17_dualcam_20261210",
+ "printer": "Cubicon Single Plus (3DP-310F)",
+ "plates": [
+  {
+   "plate": "P10g_shell_rear",
+   "why": "뒤 외피의 오른쪽 USB 창은 21.6 × 19.5 mm입니다. 위 모서리만 반지름 2 mm이고 아래 모서리는 직각입니다(뒤집어 뽑을 때 다리로 걸치는 변이라 양 끝이 벽에 붙어야 함). 안쪽 나사 보스 2개와 윗면의 케이블 부싱 고정 구멍이 있습니다. 나사 구멍 M2 Ø 1.6 · M2.5 Ø 2.05 · M3 Ø 2.5 (나사 골지름, 모두 둥근 구멍). 윗면을 바닥에, 지지대 없음.",
+   "pieces": [
+    "base_shell_rear"
+   ],
+   "stl": "cubicon_plates/P10g_shell_rear.stl",
+   "3mf": "cubicon_plates/P10g_shell_rear.3mf",
+   "hfb": "hfb/M17_P10g_shell_rear.hfb",
+   "footprint_mm": [
+    120.0,
+    53.6,
+    77.5
+   ],
+   "fits_bed": true,
+   "cubicreator_basic": {
+    "layer_mm": 0.2,
+    "infill": "20 % (Medium)",
+    "speed": "60 (High quality)",
+    "supports": "OFF",
+    "brim": "none (no skirt, no brim, no raft)",
+    "material": "PLA (210 / 65 C)",
+    "target": {
+     "layer_mm": 0.2,
+     "infill_pct": 15,
+     "perimeters": 6,
+     "supports": false,
+     "brim_mm": 0
+    },
+    "expert_ko": {
+     "레이어 높이": 0.2,
+     "벽 라인 갯수": 6,
+     "내부 채우기 밀도 (0~100)": 15,
+     "지지대 생성": "끔",
+     "바닥보조물": "없음"
+    }
+   },
+   "colours": [
+    "cream"
+   ],
+   "piece_files": [
+    {
+     "name": "base_shell_rear",
+     "part": "base_shell_rear",
+     "file": "cubicon_plates/P10g_shell_rear_pieces/base_shell_rear.stl"
+    }
+   ],
+   "replaces": "P10f_shell_rear",
+   "cubicreator_estimate": {
+    "time_hm": "5:05",
+    "time_hms": "05:05:58",
+    "filament_m": 18.11,
+    "filament_g": 54.03,
+    "source": "Cubicreator4 'GCode save completed' box (07_Verification/mech_M17_dualcam/cubicreator_shots/<plate>_done.png, 2026-12-11)"
+   },
+   "nameKo": "외피 뒤쪽"
+  },
+  {
+   "plate": "P3g_servo_deck",
+   "why": "서보 데크: 오른쪽 가장자리에 USB 선 홈(x 50~끝, y 18~28). 밑면의 HAT 레일 자리 홈(깊이 1.5 mm)을 없앴습니다 - 밑면을 바닥에 두고 뽑을 때 그 홈의 천장(7 × 56 mm)이 허공에 떠서 지지대가 필요했기 때문입니다. 레일은 데크 밑면에 바로 닿고, 데크 위 HAT 나사 머리 자리는 2.5 mm 깊이입니다. 나사 구멍 M2 Ø 1.6 · M2.5 Ø 2.05 · M3 Ø 2.5 (나사 골지름, 모두 둥근 구멍). 밑면을 바닥에, 지지대 없음.",
+   "pieces": [
+    "servo_deck"
+   ],
+   "stl": "cubicon_plates/P3g_servo_deck.stl",
+   "3mf": "cubicon_plates/P3g_servo_deck.3mf",
+   "hfb": "hfb/M17_P3g_servo_deck.hfb",
+   "footprint_mm": [
+    114.2,
+    104.2,
+    40.5
+   ],
+   "fits_bed": true,
+   "cubicreator_basic": {
+    "layer_mm": 0.2,
+    "infill": "40 % (High)",
+    "speed": "60 (High quality)",
+    "supports": "OFF",
+    "brim": "none (no skirt, no brim, no raft)",
+    "material": "PLA (210 / 65 C)",
+    "target": {
+     "layer_mm": 0.2,
+     "infill_pct": 40,
+     "perimeters": 5,
+     "supports": false,
+     "brim_mm": 0
+    },
+    "expert_ko": {
+     "레이어 높이": 0.2,
+     "벽 라인 갯수": 5,
+     "내부 채우기 밀도 (0~100)": 40,
+     "지지대 생성": "끔",
+     "바닥보조물": "없음"
+    }
+   },
+   "colours": [
+    "dark"
+   ],
+   "piece_files": [
+    {
+     "name": "servo_deck",
+     "part": "servo_deck",
+     "file": "cubicon_plates/P3g_servo_deck_pieces/servo_deck.stl"
+    }
+   ],
+   "replaces": "P3f_servo_deck",
+   "cubicreator_estimate": {
+    "time_hm": "4:07",
+    "time_hms": "04:07:34",
+    "filament_m": 14.7,
+    "filament_g": 43.85,
+    "source": "Cubicreator4 'GCode save completed' box (07_Verification/mech_M17_dualcam/cubicreator_shots/<plate>_done.png, 2026-12-11)"
+   },
+   "nameKo": "서보 데크"
+  },
+  {
+   "plate": "P4g_head_face",
+   "why": "얼굴 상자 + 얼굴판 한 몸: 앞벽 2.5 mm가 검은 가림판 역할(화면 창 43.32 × 23.30, 렌즈 구멍 Ø 10.0, 둘 다 앞쪽 45° 모따기). 앞이 막혀 있어서 뒷면(받침에 닿는 테두리)을 바닥에 두고 뽑고, 상자 안쪽에만 지지대가 섭니다(얼굴 앞면은 맨 위라 깨끗함).",
+   "pieces": [
+    "head_face"
+   ],
+   "stl": "cubicon_plates/P4g_head_face.stl",
+   "3mf": "cubicon_plates/P4g_head_face.3mf",
+   "hfb": "hfb/M17_P4g_head_face.hfb",
+   "footprint_mm": [
+    98.0,
+    84.4,
+    34.5
+   ],
+   "fits_bed": true,
+   "cubicreator_basic": {
+    "layer_mm": 0.2,
+    "infill": "20 % (Medium)",
+    "speed": "60 (High quality)",
+    "supports": "ON - only inside the face box, under the closed face wall",
+    "brim": "none (no skirt, no brim, no raft)",
+    "material": "PLA (210 / 65 C)",
+    "target": {
+     "layer_mm": 0.2,
+     "infill_pct": 20,
+     "perimeters": 4,
+     "supports": true,
+     "brim_mm": 0
+    },
+    "expert_ko": {
+     "레이어 높이": 0.2,
+     "벽 라인 갯수": 4,
+     "내부 채우기 밀도 (0~100)": 20,
+     "지지대 생성": "켬",
+     "바닥보조물": "없음"
+    }
+   },
+   "colours": [
+    "cream"
+   ],
+   "piece_files": [
+    {
+     "name": "head_face",
+     "part": "head_face",
+     "file": "cubicon_plates/P4g_head_face_pieces/head_face.stl"
+    }
+   ],
+   "replaces": "P4f_head_face",
+   "cubicreator_estimate": {
+    "time_hm": "4:40",
+    "time_hms": "04:40:20",
+    "filament_m": 18.33,
+    "filament_g": 54.66,
+    "source": "Cubicreator4 'GCode save completed' box (07_Verification/mech_M17_dualcam/cubicreator_shots/<plate>_done.png, 2026-12-11)"
+   },
+   "nameKo": "얼굴 상자 (얼굴판 일체형)"
+  },
+  {
+   "plate": "P5g_cradle",
+   "why": "얼굴 받침에는 디스플레이 핀 구멍 4개, USB 선과 리본 홈, 카메라판 나사 보스 2개가 있습니다. 팔의 M2 나사 구멍은 원형입니다. 중앙의 Ø11 구멍만 위가 평평한 지붕(폭 5.1 mm 다리, 옆면 50°)이고, 귀를 끼우는 홈 입구 위는 60° 경사로 다듬었습니다. 앞면을 바닥에 두고 팔을 위로, 지지대 없음.",
+   "pieces": [
+    "camera_cradle"
+   ],
+   "stl": "cubicon_plates/P5g_cradle.stl",
+   "3mf": "cubicon_plates/P5g_cradle.3mf",
+   "hfb": "hfb/M17_P5g_cradle.hfb",
+   "footprint_mm": [
+    80.0,
+    70.4,
+    49.2
+   ],
+   "fits_bed": true,
+   "cubicreator_basic": {
+    "layer_mm": 0.2,
+    "infill": "40 % (High)",
+    "speed": "60 (High quality)",
+    "supports": "OFF",
+    "brim": "none (no skirt, no brim, no raft)",
+    "material": "PLA (210 / 65 C)",
+    "target": {
+     "layer_mm": 0.2,
+     "infill_pct": 60,
+     "perimeters": 5,
+     "supports": false,
+     "brim_mm": 0
+    },
+    "expert_ko": {
+     "레이어 높이": 0.2,
+     "벽 라인 갯수": 5,
+     "내부 채우기 밀도 (0~100)": 60,
+     "지지대 생성": "끔",
+     "바닥보조물": "없음"
+    }
+   },
+   "colours": [
+    "cream"
+   ],
+   "piece_files": [
+    {
+     "name": "camera_cradle",
+     "part": "camera_cradle",
+     "file": "cubicon_plates/P5g_cradle_pieces/camera_cradle.stl"
+    }
+   ],
+   "replaces": "P5f_cradle",
+   "cubicreator_estimate": {
+    "time_hm": "2:43",
+    "time_hms": "02:43:59",
+    "filament_m": 7.05,
+    "filament_g": 21.04,
+    "source": "Cubicreator4 'GCode save completed' box (07_Verification/mech_M17_dualcam/cubicreator_shots/<plate>_done.png, 2026-12-11)"
+   },
+   "nameKo": "카메라 받침 (팔 일체)"
+  },
+  {
+   "plate": "P8g_flat",
+   "why": "디스플레이 틀(스터드 구멍 Ø 4.2로 키움, 앞으로 1.5 mm 길어짐), 카메라판 2개(지금 쓰는 USB 카메라용 · 나중 Camera Module 3용), USB 덮개, 케이블 부싱(홈 폭 3.4 mm, 고정 날개에 M2×6 나사 1개), 어깨판(M14와 같음 - M14 P8m 판에는 이제 안 쓰는 얼굴 판이 같이 있어서 여기에 함께).",
+   "pieces": [
+    "display_frame",
+    "camera_carrier_ov9726",
+    "camera_carrier_cm3w",
+    "usb_cap",
+    "shoulder_plate",
+    "cable_bushing"
+   ],
+   "stl": "cubicon_plates/P8g_flat.stl",
+   "3mf": "cubicon_plates/P8g_flat.3mf",
+   "hfb": "hfb/M17_P8g_flat.hfb",
+   "footprint_mm": [
+    195.6,
+    70.8,
+    19.9
+   ],
+   "fits_bed": true,
+   "cubicreator_basic": {
+    "layer_mm": 0.2,
+    "infill": "40 % (High)",
+    "speed": "60 (High quality)",
+    "supports": "OFF",
+    "brim": "none (no skirt, no brim, no raft)",
+    "material": "PLA (210 / 65 C)",
+    "target": {
+     "layer_mm": 0.2,
+     "infill_pct": 100,
+     "perimeters": 4,
+     "supports": false,
+     "brim_mm": 0
+    },
+    "expert_ko": {
+     "레이어 높이": 0.2,
+     "벽 라인 갯수": 4,
+     "내부 채우기 밀도 (0~100)": 100,
+     "지지대 생성": "끔",
+     "바닥보조물": "없음"
+    }
+   },
+   "colours": [
+    "cream",
+    "dark",
+    "olive",
+    "unpainted"
+   ],
+   "piece_files": [
+    {
+     "name": "display_frame",
+     "part": "display_frame",
+     "file": "cubicon_plates/P8g_flat_pieces/display_frame.stl"
+    },
+    {
+     "name": "camera_carrier_ov9726",
+     "part": "camera_carrier_ov9726",
+     "file": "cubicon_plates/P8g_flat_pieces/camera_carrier_ov9726.stl"
+    },
+    {
+     "name": "camera_carrier_cm3w",
+     "part": "camera_carrier_cm3w",
+     "file": "cubicon_plates/P8g_flat_pieces/camera_carrier_cm3w.stl"
+    },
+    {
+     "name": "usb_cap",
+     "part": "usb_cap",
+     "file": "cubicon_plates/P8g_flat_pieces/usb_cap.stl"
+    },
+    {
+     "name": "shoulder_plate",
+     "part": "shoulder_plate",
+     "file": "cubicon_plates/P8g_flat_pieces/shoulder_plate.stl"
+    },
+    {
+     "name": "cable_bushing",
+     "part": "cable_bushing",
+     "file": "cubicon_plates/P8g_flat_pieces/cable_bushing.stl"
+    }
+   ],
+   "replaces": "P8f_flat",
+   "cubicreator_estimate": {
+    "time_hm": "2:23",
+    "time_hms": "02:23:24",
+    "filament_m": 6.29,
+    "filament_g": 18.76,
+    "source": "Cubicreator4 'GCode save completed' box (07_Verification/mech_M17_dualcam/cubicreator_shots/<plate>_done.png, 2026-12-11)"
+   },
+   "nameKo": "디스플레이 틀 · 카메라판 (OV9726 USB 카메라) · 카메라판 (Camera Module 3 Wide) · USB 덮개 · 어깨판 · 케이블 부싱 (리본 홈)"
+  },
+  {
+   "plate": "P9g_small",
+   "why": "HAT 레일 왼쪽 · 오른쪽(데크 밑면 홈이 없어져 M16 레일보다 1.5 mm 낮음 - M16 레일은 쓰지 마세요), HAT 스페이서 4개(M16에서 새로 생김, hfb가 한 번도 없었음). 안테나 2개는 M14와 같아서 M14 P9m을 이미 뽑았다면 남습니다.",
+   "pieces": [
+    "hat_rail_l",
+    "hat_rail_r",
+    "hat_spacers",
+    "antennas_L",
+    "antennas_R"
+   ],
+   "stl": "cubicon_plates/P9g_small.stl",
+   "3mf": "cubicon_plates/P9g_small.3mf",
+   "hfb": "hfb/M17_P9g_small.hfb",
+   "footprint_mm": [
+    187.4,
+    70.6,
+    11.5
+   ],
+   "fits_bed": true,
+   "cubicreator_basic": {
+    "layer_mm": 0.15,
+    "infill": "40 % (High)",
+    "speed": "60 (High quality)",
+    "supports": "OFF",
+    "brim": "none (no skirt, no brim, no raft)",
+    "material": "PLA (210 / 65 C)",
+    "target": {
+     "layer_mm": 0.12,
+     "infill_pct": 100,
+     "perimeters": 4,
+     "supports": false,
+     "brim_mm": 0
+    },
+    "expert_ko": {
+     "레이어 높이": 0.12,
+     "벽 라인 갯수": 4,
+     "내부 채우기 밀도 (0~100)": 100,
+     "지지대 생성": "끔",
+     "바닥보조물": "없음"
+    }
+   },
+   "colours": [
+    "dark",
+    "olive"
+   ],
+   "piece_files": [
+    {
+     "name": "hat_rail_l",
+     "part": "hat_rail_l",
+     "file": "cubicon_plates/P9g_small_pieces/hat_rail_l.stl"
+    },
+    {
+     "name": "hat_rail_r",
+     "part": "hat_rail_r",
+     "file": "cubicon_plates/P9g_small_pieces/hat_rail_r.stl"
+    },
+    {
+     "name": "hat_spacers",
+     "part": "hat_spacers",
+     "file": "cubicon_plates/P9g_small_pieces/hat_spacers.stl"
+    },
+    {
+     "name": "antennas_L",
+     "part": "antennas",
+     "file": "cubicon_plates/P9g_small_pieces/antennas_L.stl"
+    },
+    {
+     "name": "antennas_R",
+     "part": "antennas",
+     "file": "cubicon_plates/P9g_small_pieces/antennas_R.stl"
+    }
+   ],
+   "replaces": "P9f_small",
+   "cubicreator_estimate": {
+    "time_hm": "2:09",
+    "time_hms": "02:09:55",
+    "filament_m": 3.53,
+    "filament_g": 10.52,
+    "source": "Cubicreator4 'GCode save completed' box (07_Verification/mech_M17_dualcam/cubicreator_shots/<plate>_done.png, 2026-12-11)"
+   },
+   "nameKo": "HAT 레일 (왼쪽) · HAT 레일 (오른쪽) · HAT 스페이서 4개 · 안테나 (한 몸) 2개"
+  }
+ ],
+ "keep_from_M16_pack": {
+  "P1f_shell_front": "hfb/M16_P1f_shell_front.hfb (base_shell_front unchanged)",
+  "P2f_base_floor": "hfb/M16_P2f_base_floor.hfb (base_floor unchanged)"
+ },
+ "same_as_M16": [
+  "antennas",
+  "base_floor",
+  "base_front_panel",
+  "base_shell_front",
+  "battery_sled",
+  "door_latch",
+  "hat_spacers",
+  "head_ears",
+  "head_strap",
+  "joint_keeper",
+  "pivot_cover",
+  "pivot_seat",
+  "shoulder_plate",
+  "turntable_ring",
+  "yoke"
+ ],
+ "diff_vs_M16": {
+  "antennas": "same",
+  "base_floor": "same",
+  "base_front_panel": "same",
+  "base_shell_front": "same",
+  "base_shell_rear": "changed (volume 45.43 -> 44.53 cm3)",
+  "battery_sled": "same",
+  "cable_bushing": "changed (volume 0.37 -> 0.39 cm3)",
+  "camera_carrier_cm3w": "new",
+  "camera_carrier_ov9726": "new",
+  "camera_cradle": "changed (volume 16.99 -> 17.14 cm3)",
+  "display_frame": "changed (volume 5.53 -> 5.65 cm3)",
+  "door_latch": "same",
+  "hat_rail_l": "changed (volume 2.90 -> 2.43 cm3)",
+  "hat_rail_r": "changed (volume 3.36 -> 2.85 cm3)",
+  "hat_spacers": "same",
+  "head_ears": "same",
+  "head_face": "changed (volume 28.40 -> 31.67 cm3)",
+  "head_strap": "same",
+  "joint_keeper": "same",
+  "pivot_cover": "same",
+  "pivot_seat": "same",
+  "servo_deck": "changed (volume 45.87 -> 46.52 cm3)",
+  "shoulder_plate": "same",
+  "turntable_ring": "same",
+  "usb_cap": "new",
+  "yoke": "same"
+ },
+ "note": "Only the parts the 2026-12-10 change touched, plus M16 parts that never got an .hfb (P8g shoulder plate and bushing, P9g). Supports OFF except P4g (inside the face box only), adhesion none, no print aids. .hfb: saved from Cubicreator4.",
+ "cubicreator_total": {
+  "time_hm": "21:11",
+  "time_h": 21.2,
+  "filament_g": 202.9,
+  "plates": 6,
+  "source": "Cubicreator4 'GCode save completed' box (07_Verification/mech_M17_dualcam/cubicreator_shots/<plate>_done.png, 2026-12-11)"
+ }
+}

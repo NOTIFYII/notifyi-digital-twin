@@ -9,7 +9,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 
-const REV = 'mech_M14_pi5', ROOT = `assets/${REV}/print`;
+const REV = document.querySelector('#printPage').dataset.revision || 'mech_M14_pi5', ROOT = `assets/${REV}/print`;
 const BED = [240, 190];
 // every part is printed in white PLA and painted afterwards; the colour is the one the CAD model gives the part (the 3D tab shows the same)
 const HEX = { cream: 0xdcd2b4, dark: 0x4a5050, olive: 0x6f8452, black: 0x161616, unpainted: 0xf4f4f0 };
@@ -108,7 +108,7 @@ function showPlate(p) {
 function showKept(r) {
   mark('kept-' + r.part);
   $('#pname').textContent = `이미 출력함 · ${r.nameKo}`;
-  $('#why').innerHTML = '<b>그대로</b>M11 · M12 때 출력한 부품을 M14에서도 그대로 씁니다. M14 CAD의 같은 부품과 형상이 같습니다(부피 · 겉넓이 · 관성 모멘트 비교). 다시 뽑을 필요가 없습니다.';
+  $('#why').textContent = REV === 'mech_M17_dualcam' ? 'M16과 형상이 같은 부품입니다. 보유한 출력물을 재사용하세요.' : '이전 버전과 형상이 같은 부품입니다.';
   $('#facts').innerHTML = [
     ['수량', `${r.qty}개`],
     ['베드 위 크기', `${r.on_bed_mm.join(' × ')} mm`],
