@@ -191,13 +191,11 @@
 <div id="printPage" data-revision="mech_M17_dualcam">
   <aside class="panel" id="printSide">
     <h1>M17 · Cubicon 출력 파일</h1>
-    <p>OV9726과 Camera Module 3 Wide에 공통으로 쓰는 여섯 판입니다. Cubicon Single Plus (3DP-310F)와 흰색 PLA 기준입니다. 각 판의 HFB를 USB 메모리에 복사해 사용하세요.</p>
+    <p>로봇에 들어가는 출력 부품 <b>전부</b>를 일곱 판에 모았습니다(OV9726 · Camera Module 3 Wide 공통, 카메라판은 둘 다 들어 있음). 바꾸지 않은 부품도 예전과 같은 설정의 판에 함께 넣어 한 번에 많이 뽑도록 했습니다. Cubicon Single Plus (3DP-310F)와 흰색 PLA 기준입니다. 각 판의 HFB를 USB 메모리에 복사해 사용하세요.</p>
     <p class="sub" id="summary">출력 목록을 불러오는 중…</p>
     <h2 class="lst">출력할 판</h2><ul id="plates"></ul>
-    <p class="note"><b>P4g 얼굴 상자</b>는 뒤 테두리가 바닥을 향합니다. 상자 안쪽 지지대를 제거하고 화면과 렌즈 구멍의 가장자리를 확인하세요. 다른 다섯 판은 지지대를 끕니다. 여섯 판 모두 바닥 보조물을 사용하지 않습니다.</p>
-    <h2 class="lst">M16에서 재사용할 부품</h2>
-    <p class="note">기존 부품이 있으면 그대로 사용하세요. 앞 외피와 바닥은 M16 P1f와 P2f를 사용합니다.</p>
-    <ul id="kept"></ul>
+    <p class="note"><b>P4g 얼굴 상자</b>는 뒤 테두리가 바닥을 향합니다. 상자 안쪽 지지대를 제거하고 화면과 렌즈 구멍의 가장자리를 확인하세요. 다른 여섯 판은 지지대가 없습니다. 일곱 판 모두 바닥 보조물(브림)도 없습니다. <b>P10g의 앞 외피</b>는 배터리 문 아래 변(약 37 mm)이 허공 다리로 뽑힙니다(M15부터 같음). 배터리 슬레드가 걸리면 그 변을 사포로 살짝 다듬으세요.</p>
+    <ul id="kept" hidden></ul>
     <h2 id="pname">선택한 판</h2>
     <p class="btns"><a id="hfb" class="btn main" href="#">HFB 받기</a> <a id="platestl" class="btn" href="#">STL</a> <a id="plate3mf" class="btn" href="#">3MF</a>
       <button type="button" data-view="three_quarter">입체</button><button type="button" data-view="top">위</button><button type="button" data-view="side">옆</button></p>
@@ -234,6 +232,6 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.overlay').forEach(o => { o.hidden = true; }); });
 </script>
-<script type="module" src="./src/print.js?v=20261211"></script>
+<script type="module" src="./src/print.js?v=20261211full"></script>
 </body>
 </html>

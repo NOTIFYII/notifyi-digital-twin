@@ -2,7 +2,59 @@
  "revision": "mech_M17_dualcam",
  "parts": [
   {
-   "file": "stl/01_base_shell_rear.stl",
+   "file": "stl/01_base_floor.stl",
+   "part": "base_floor",
+   "cad_part": "base_floor",
+   "from_build": "mech_M17_dualcam",
+   "qty": 1,
+   "plate": "P2g_floor_sled",
+   "changed_vs_M16": "same",
+   "print_aids": false,
+   "adhesion": "none",
+   "on_bed_mm": [
+    117.6,
+    108.3,
+    46.0
+   ],
+   "watertight": true,
+   "volume_cm3": 61.21,
+   "solid_mass_g": 75.9,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P2f_base_floor",
+   "nameKo": "바닥 트레이",
+   "changeKo": "M16과 같은 모양(바뀐 것 없음) - 전부 새로 뽑기 위해 P2g 판에 함께 넣었습니다.",
+   "colour": "dark",
+   "kept": false
+  },
+  {
+   "file": "stl/02_battery_sled.stl",
+   "part": "battery_sled",
+   "cad_part": "battery_sled",
+   "from_build": "mech_M17_dualcam",
+   "qty": 1,
+   "plate": "P2g_floor_sled",
+   "changed_vs_M16": "same",
+   "print_aids": false,
+   "adhesion": "none",
+   "on_bed_mm": [
+    116.8,
+    36.4,
+    33.6
+   ],
+   "watertight": true,
+   "volume_cm3": 11.83,
+   "solid_mass_g": 14.7,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P2f_base_floor",
+   "nameKo": "배터리 슬레드",
+   "changeKo": "M16과 같은 모양(바뀐 것 없음) - 전부 새로 뽑기 위해 P2g 판에 함께 넣었습니다.",
+   "colour": "cream",
+   "kept": false
+  },
+  {
+   "file": "stl/03_base_shell_rear.stl",
    "part": "base_shell_rear",
    "cad_part": "base_shell_rear",
    "from_build": "mech_M17_dualcam",
@@ -23,12 +75,38 @@
    "support_mode": "none",
    "settings_from": "P10f_shell_rear",
    "nameKo": "외피 뒤쪽",
-   "changeKo": "뒤 외피의 오른쪽 USB 창은 21.6 × 19.5 mm입니다. 위 모서리만 반지름 2 mm이고 아래 모서리는 직각입니다(뒤집어 뽑을 때 다리로 걸치는 변이라 양 끝이 벽에 붙어야 함). 안쪽 나사 보스 2개와 윗면의 케이블 부싱 고정 구멍이 있습니다. 나사 구멍 M2 Ø 1.6 · M2.5 Ø 2.05 · M3 Ø 2.5 (나사 골지름, 모두 둥근 구멍). 윗면을 바닥에, 지지대 없음.",
+   "changeKo": "뒤 외피의 오른쪽 USB 창은 21.6 × 19.5 mm입니다. 위 모서리만 반지름 2 mm이고 아래 모서리는 직각입니다(뒤집어 뽑을 때 다리로 걸치는 변이라 양 끝이 벽에 붙어야 함). 안쪽 나사 보스 2개와 윗면의 케이블 부싱 고정 구멍이 있습니다. 나사 구멍 M2 Ø 1.6 · M2.5 Ø 2.05 · M3 Ø 2.5 (나사 골지름, 모두 둥근 구멍). 앞 외피(M16과 같은 모양)도 같은 설정이라 이 판에 함께 넣었습니다. 둘 다 윗면을 바닥에, 지지대 없음.",
    "colour": "cream",
    "kept": false
   },
   {
-   "file": "stl/02_servo_deck.stl",
+   "file": "stl/04_base_shell_front.stl",
+   "part": "base_shell_front",
+   "cad_part": "base_shell_front",
+   "from_build": "mech_M17_dualcam",
+   "qty": 1,
+   "plate": "P10g_shell_rear",
+   "changed_vs_M16": "same",
+   "print_aids": false,
+   "adhesion": "none",
+   "on_bed_mm": [
+    120.0,
+    67.4,
+    77.5
+   ],
+   "watertight": true,
+   "volume_cm3": 55.4,
+   "solid_mass_g": 68.7,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P10f_shell_rear",
+   "nameKo": "외피 앞쪽",
+   "changeKo": "M16과 같은 모양(바뀐 것 없음) - 전부 새로 뽑기 위해 P10g 판에 함께 넣었습니다. 배터리 문 아래 변(약 37 mm)은 허공 다리로 뽑힙니다(M15부터 같음). 배터리 슬레드가 걸리면 그 변을 사포로 살짝 다듬으세요.",
+   "colour": "cream",
+   "kept": false
+  },
+  {
+   "file": "stl/05_servo_deck.stl",
    "part": "servo_deck",
    "cad_part": "servo_deck",
    "from_build": "mech_M17_dualcam",
@@ -49,12 +127,38 @@
    "support_mode": "none",
    "settings_from": "P3f_servo_deck",
    "nameKo": "서보 데크",
-   "changeKo": "서보 데크: 오른쪽 가장자리에 USB 선 홈(x 50~끝, y 18~28). 밑면의 HAT 레일 자리 홈(깊이 1.5 mm)을 없앴습니다 - 밑면을 바닥에 두고 뽑을 때 그 홈의 천장(7 × 56 mm)이 허공에 떠서 지지대가 필요했기 때문입니다. 레일은 데크 밑면에 바로 닿고, 데크 위 HAT 나사 머리 자리는 2.5 mm 깊이입니다. 나사 구멍 M2 Ø 1.6 · M2.5 Ø 2.05 · M3 Ø 2.5 (나사 골지름, 모두 둥근 구멍). 밑면을 바닥에, 지지대 없음.",
+   "changeKo": "서보 데크: 오른쪽 가장자리에 USB 선 홈(x 50~끝, y 18~28). 밑면의 HAT 레일 자리 홈(깊이 1.5 mm)을 없앴습니다 - 밑면을 바닥에 두고 뽑을 때 그 홈의 천장(7 × 56 mm)이 허공에 떠서 지지대가 필요했기 때문입니다. 레일은 데크 밑면에 바로 닿고, 데크 위 HAT 나사 머리 자리는 2.5 mm 깊이입니다. 나사 구멍 M2 Ø 1.6 · M2.5 Ø 2.05 · M3 Ø 2.5 (나사 골지름, 모두 둥근 구멍). 밑면을 바닥에, 지지대 없음. 머리 윗판(M16과 같은 모양)도 함께: 윗면을 바닥에, 예전과 같은 채움 40 %.",
    "colour": "dark",
    "kept": false
   },
   {
-   "file": "stl/03_head_face.stl",
+   "file": "stl/06_head_strap.stl",
+   "part": "head_strap",
+   "cad_part": "head_strap",
+   "from_build": "mech_M17_dualcam",
+   "qty": 1,
+   "plate": "P3g_servo_deck",
+   "changed_vs_M16": "same",
+   "print_aids": false,
+   "adhesion": "none",
+   "on_bed_mm": [
+    52.2,
+    30.0,
+    37.0
+   ],
+   "watertight": true,
+   "volume_cm3": 6.44,
+   "solid_mass_g": 8.0,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P3f_servo_deck",
+   "nameKo": "머리 윗판",
+   "changeKo": "M16과 같은 모양(바뀐 것 없음) - 전부 새로 뽑기 위해 P3g 판에 함께 넣었습니다.",
+   "colour": "cream",
+   "kept": false
+  },
+  {
+   "file": "stl/07_head_face.stl",
    "part": "head_face",
    "cad_part": "head_face",
    "from_build": "mech_M17_dualcam",
@@ -80,7 +184,7 @@
    "kept": false
   },
   {
-   "file": "stl/04_camera_cradle.stl",
+   "file": "stl/08_camera_cradle.stl",
    "part": "camera_cradle",
    "cad_part": "camera_cradle",
    "from_build": "mech_M17_dualcam",
@@ -101,12 +205,38 @@
    "support_mode": "none",
    "settings_from": "P5f_cradle",
    "nameKo": "카메라 받침 (팔 일체)",
-   "changeKo": "얼굴 받침에는 디스플레이 핀 구멍 4개, USB 선과 리본 홈, 카메라판 나사 보스 2개가 있습니다. 팔의 M2 나사 구멍은 원형입니다. 중앙의 Ø11 구멍만 위가 평평한 지붕(폭 5.1 mm 다리, 옆면 50°)이고, 귀를 끼우는 홈 입구 위는 60° 경사로 다듬었습니다. 앞면을 바닥에 두고 팔을 위로, 지지대 없음.",
+   "changeKo": "얼굴 받침에는 디스플레이 핀 구멍 4개, USB 선과 리본 홈, 카메라판 나사 보스 2개가 있습니다. 팔의 M2 나사 구멍은 원형입니다. 중앙의 Ø11 구멍만 위가 평평한 지붕(폭 5.1 mm 다리, 옆면 50°)이고, 귀를 끼우는 홈 입구 위는 60° 경사로 다듬었습니다. 앞면을 바닥에 두고 팔을 위로, 지지대 없음. 관절 요크 3개(M16과 같은 모양, 예전과 같은 벽 5줄 · 채움 60 %)도 함께: 바닥면을 바닥에, 다리가 위로(포크 홈이 위로 열려 지지대가 필요 없음).",
    "colour": "cream",
    "kept": false
   },
   {
-   "file": "stl/05_display_frame.stl",
+   "file": "stl/09_yoke.stl",
+   "part": "yoke",
+   "cad_part": "yoke",
+   "from_build": "mech_M17_dualcam",
+   "qty": 3,
+   "plate": "P5g_cradle",
+   "changed_vs_M16": "same",
+   "print_aids": false,
+   "adhesion": "none",
+   "on_bed_mm": [
+    46.2,
+    26.0,
+    39.0
+   ],
+   "watertight": true,
+   "volume_cm3": 9.14,
+   "solid_mass_g": 11.3,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P5f_cradle",
+   "nameKo": "관절 요크",
+   "changeKo": "M16과 같은 모양(바뀐 것 없음) - 전부 새로 뽑기 위해 P5g 판에 함께 넣었습니다.",
+   "colour": "cream",
+   "kept": false
+  },
+  {
+   "file": "stl/10_display_frame.stl",
    "part": "display_frame",
    "cad_part": "display_frame",
    "from_build": "mech_M17_dualcam",
@@ -127,12 +257,12 @@
    "support_mode": "none",
    "settings_from": "P8f_flat",
    "nameKo": "디스플레이 틀",
-   "changeKo": "디스플레이 틀(스터드 구멍 Ø 4.2로 키움, 앞으로 1.5 mm 길어짐), 카메라판 2개(지금 쓰는 USB 카메라용 · 나중 Camera Module 3용), USB 덮개, 케이블 부싱(홈 폭 3.4 mm, 고정 날개에 M2×6 나사 1개), 어깨판(M14와 같음 - M14 P8m 판에는 이제 안 쓰는 얼굴 판이 같이 있어서 여기에 함께).",
+   "changeKo": "디스플레이 틀(스터드 구멍 Ø 4.2로 키움, 기둥 1.5 mm 길어짐), 카메라판 2개(지금 쓰는 USB 카메라용 · 나중 Camera Module 3용), USB 덮개, 케이블 부싱(홈 폭 3.4 mm, 고정 날개에 M2×6 나사 1개), 어깨판. 그리고 M16과 같은 모양의 작은 부품: 앞 패널(앞면을 바닥에), 회전대 링, 문 걸쇠(벽 쪽을 바닥에), 귀 2개(원판을 바닥에), 이음부 키퍼. 모두 채움 100 %, 지지대 없음.",
    "colour": "dark",
    "kept": false
   },
   {
-   "file": "stl/06_camera_carrier_ov9726.stl",
+   "file": "stl/11_camera_carrier_ov9726.stl",
    "part": "camera_carrier_ov9726",
    "cad_part": "camera_carrier_ov9726",
    "from_build": "mech_M17_dualcam",
@@ -153,12 +283,12 @@
    "support_mode": "none",
    "settings_from": "P8f_flat",
    "nameKo": "카메라판 (OV9726 USB 카메라)",
-   "changeKo": "디스플레이 틀(스터드 구멍 Ø 4.2로 키움, 앞으로 1.5 mm 길어짐), 카메라판 2개(지금 쓰는 USB 카메라용 · 나중 Camera Module 3용), USB 덮개, 케이블 부싱(홈 폭 3.4 mm, 고정 날개에 M2×6 나사 1개), 어깨판(M14와 같음 - M14 P8m 판에는 이제 안 쓰는 얼굴 판이 같이 있어서 여기에 함께).",
+   "changeKo": "디스플레이 틀(스터드 구멍 Ø 4.2로 키움, 기둥 1.5 mm 길어짐), 카메라판 2개(지금 쓰는 USB 카메라용 · 나중 Camera Module 3용), USB 덮개, 케이블 부싱(홈 폭 3.4 mm, 고정 날개에 M2×6 나사 1개), 어깨판. 그리고 M16과 같은 모양의 작은 부품: 앞 패널(앞면을 바닥에), 회전대 링, 문 걸쇠(벽 쪽을 바닥에), 귀 2개(원판을 바닥에), 이음부 키퍼. 모두 채움 100 %, 지지대 없음.",
    "colour": "dark",
    "kept": false
   },
   {
-   "file": "stl/07_camera_carrier_cm3w.stl",
+   "file": "stl/12_camera_carrier_cm3w.stl",
    "part": "camera_carrier_cm3w",
    "cad_part": "camera_carrier_cm3w",
    "from_build": "mech_M17_dualcam_csi",
@@ -179,12 +309,12 @@
    "support_mode": "none",
    "settings_from": "P8f_flat",
    "nameKo": "카메라판 (Camera Module 3 Wide)",
-   "changeKo": "디스플레이 틀(스터드 구멍 Ø 4.2로 키움, 앞으로 1.5 mm 길어짐), 카메라판 2개(지금 쓰는 USB 카메라용 · 나중 Camera Module 3용), USB 덮개, 케이블 부싱(홈 폭 3.4 mm, 고정 날개에 M2×6 나사 1개), 어깨판(M14와 같음 - M14 P8m 판에는 이제 안 쓰는 얼굴 판이 같이 있어서 여기에 함께).",
+   "changeKo": "디스플레이 틀(스터드 구멍 Ø 4.2로 키움, 기둥 1.5 mm 길어짐), 카메라판 2개(지금 쓰는 USB 카메라용 · 나중 Camera Module 3용), USB 덮개, 케이블 부싱(홈 폭 3.4 mm, 고정 날개에 M2×6 나사 1개), 어깨판. 그리고 M16과 같은 모양의 작은 부품: 앞 패널(앞면을 바닥에), 회전대 링, 문 걸쇠(벽 쪽을 바닥에), 귀 2개(원판을 바닥에), 이음부 키퍼. 모두 채움 100 %, 지지대 없음.",
    "colour": "unpainted",
    "kept": false
   },
   {
-   "file": "stl/08_usb_cap.stl",
+   "file": "stl/13_usb_cap.stl",
    "part": "usb_cap",
    "cad_part": "usb_cap",
    "from_build": "mech_M17_dualcam",
@@ -205,12 +335,12 @@
    "support_mode": "none",
    "settings_from": "P8f_flat",
    "nameKo": "USB 덮개",
-   "changeKo": "디스플레이 틀(스터드 구멍 Ø 4.2로 키움, 앞으로 1.5 mm 길어짐), 카메라판 2개(지금 쓰는 USB 카메라용 · 나중 Camera Module 3용), USB 덮개, 케이블 부싱(홈 폭 3.4 mm, 고정 날개에 M2×6 나사 1개), 어깨판(M14와 같음 - M14 P8m 판에는 이제 안 쓰는 얼굴 판이 같이 있어서 여기에 함께).",
+   "changeKo": "디스플레이 틀(스터드 구멍 Ø 4.2로 키움, 기둥 1.5 mm 길어짐), 카메라판 2개(지금 쓰는 USB 카메라용 · 나중 Camera Module 3용), USB 덮개, 케이블 부싱(홈 폭 3.4 mm, 고정 날개에 M2×6 나사 1개), 어깨판. 그리고 M16과 같은 모양의 작은 부품: 앞 패널(앞면을 바닥에), 회전대 링, 문 걸쇠(벽 쪽을 바닥에), 귀 2개(원판을 바닥에), 이음부 키퍼. 모두 채움 100 %, 지지대 없음.",
    "colour": "cream",
    "kept": false
   },
   {
-   "file": "stl/09_shoulder_plate.stl",
+   "file": "stl/14_shoulder_plate.stl",
    "part": "shoulder_plate",
    "cad_part": "shoulder_plate",
    "from_build": "mech_M17_dualcam",
@@ -231,12 +361,12 @@
    "support_mode": "none",
    "settings_from": "P8f_flat",
    "nameKo": "어깨판",
-   "changeKo": "디스플레이 틀(스터드 구멍 Ø 4.2로 키움, 앞으로 1.5 mm 길어짐), 카메라판 2개(지금 쓰는 USB 카메라용 · 나중 Camera Module 3용), USB 덮개, 케이블 부싱(홈 폭 3.4 mm, 고정 날개에 M2×6 나사 1개), 어깨판(M14와 같음 - M14 P8m 판에는 이제 안 쓰는 얼굴 판이 같이 있어서 여기에 함께).",
+   "changeKo": "M16과 같은 모양(바뀐 것 없음) - 전부 새로 뽑기 위해 P8g 판에 함께 넣었습니다.",
    "colour": "cream",
    "kept": false
   },
   {
-   "file": "stl/10_cable_bushing.stl",
+   "file": "stl/15_cable_bushing.stl",
    "part": "cable_bushing",
    "cad_part": "cable_bushing",
    "from_build": "mech_M17_dualcam",
@@ -257,12 +387,142 @@
    "support_mode": "none",
    "settings_from": "P8f_flat",
    "nameKo": "케이블 부싱 (리본 홈)",
-   "changeKo": "디스플레이 틀(스터드 구멍 Ø 4.2로 키움, 앞으로 1.5 mm 길어짐), 카메라판 2개(지금 쓰는 USB 카메라용 · 나중 Camera Module 3용), USB 덮개, 케이블 부싱(홈 폭 3.4 mm, 고정 날개에 M2×6 나사 1개), 어깨판(M14와 같음 - M14 P8m 판에는 이제 안 쓰는 얼굴 판이 같이 있어서 여기에 함께).",
+   "changeKo": "디스플레이 틀(스터드 구멍 Ø 4.2로 키움, 기둥 1.5 mm 길어짐), 카메라판 2개(지금 쓰는 USB 카메라용 · 나중 Camera Module 3용), USB 덮개, 케이블 부싱(홈 폭 3.4 mm, 고정 날개에 M2×6 나사 1개), 어깨판. 그리고 M16과 같은 모양의 작은 부품: 앞 패널(앞면을 바닥에), 회전대 링, 문 걸쇠(벽 쪽을 바닥에), 귀 2개(원판을 바닥에), 이음부 키퍼. 모두 채움 100 %, 지지대 없음.",
    "colour": "olive",
    "kept": false
   },
   {
-   "file": "stl/11_hat_rail_l.stl",
+   "file": "stl/16_base_front_panel.stl",
+   "part": "base_front_panel",
+   "cad_part": "base_front_panel",
+   "from_build": "mech_M17_dualcam",
+   "qty": 1,
+   "plate": "P8g_flat",
+   "changed_vs_M16": "same",
+   "print_aids": false,
+   "adhesion": "none",
+   "on_bed_mm": [
+    92.0,
+    46.0,
+    1.2
+   ],
+   "watertight": true,
+   "volume_cm3": 4.76,
+   "solid_mass_g": 5.9,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P8f_flat",
+   "nameKo": "앞 패널",
+   "changeKo": "M16과 같은 모양(바뀐 것 없음) - 전부 새로 뽑기 위해 P8g 판에 함께 넣었습니다.",
+   "colour": "black",
+   "kept": false
+  },
+  {
+   "file": "stl/17_turntable_ring.stl",
+   "part": "turntable_ring",
+   "cad_part": "turntable_ring",
+   "from_build": "mech_M17_dualcam",
+   "qty": 1,
+   "plate": "P8g_flat",
+   "changed_vs_M16": "same",
+   "print_aids": false,
+   "adhesion": "none",
+   "on_bed_mm": [
+    58.0,
+    58.0,
+    4.0
+   ],
+   "watertight": true,
+   "volume_cm3": 5.61,
+   "solid_mass_g": 7.0,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P8f_flat",
+   "nameKo": "회전대 링",
+   "changeKo": "M16과 같은 모양(바뀐 것 없음) - 전부 새로 뽑기 위해 P8g 판에 함께 넣었습니다.",
+   "colour": "olive",
+   "kept": false
+  },
+  {
+   "file": "stl/18_door_latch.stl",
+   "part": "door_latch",
+   "cad_part": "door_latch",
+   "from_build": "mech_M17_dualcam",
+   "qty": 1,
+   "plate": "P8g_flat",
+   "changed_vs_M16": "same",
+   "print_aids": false,
+   "adhesion": "none",
+   "on_bed_mm": [
+    23.5,
+    9.0,
+    2.8
+   ],
+   "watertight": true,
+   "volume_cm3": 0.52,
+   "solid_mass_g": 0.6,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P8f_flat",
+   "nameKo": "문 걸쇠",
+   "changeKo": "M16과 같은 모양(바뀐 것 없음) - 전부 새로 뽑기 위해 P8g 판에 함께 넣었습니다.",
+   "colour": "dark",
+   "kept": false
+  },
+  {
+   "file": "stl/19_head_ears.stl",
+   "part": "head_ears",
+   "cad_part": "head_ears",
+   "from_build": "mech_M17_dualcam",
+   "qty": 2,
+   "plate": "P8g_flat",
+   "changed_vs_M16": "same",
+   "print_aids": false,
+   "adhesion": "none",
+   "on_bed_mm": [
+    24.0,
+    24.0,
+    5.1
+   ],
+   "watertight": true,
+   "volume_cm3": 1.18,
+   "solid_mass_g": 1.5,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P8f_flat",
+   "nameKo": "귀 2개",
+   "changeKo": "M16과 같은 모양(바뀐 것 없음) - 전부 새로 뽑기 위해 P8g 판에 함께 넣었습니다.",
+   "colour": "olive",
+   "kept": false
+  },
+  {
+   "file": "stl/20_joint_keeper.stl",
+   "part": "joint_keeper",
+   "cad_part": "joint_keeper",
+   "from_build": "mech_M17_dualcam",
+   "qty": 1,
+   "plate": "P8g_flat",
+   "changed_vs_M16": "same",
+   "print_aids": false,
+   "adhesion": "none",
+   "on_bed_mm": [
+    33.3,
+    12.7,
+    6.4
+   ],
+   "watertight": true,
+   "volume_cm3": 0.92,
+   "solid_mass_g": 1.1,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P8f_flat",
+   "nameKo": "이음부 키퍼",
+   "changeKo": "M16과 같은 모양(바뀐 것 없음) - 전부 새로 뽑기 위해 P8g 판에 함께 넣었습니다.",
+   "colour": "dark",
+   "kept": false
+  },
+  {
+   "file": "stl/21_hat_rail_l.stl",
    "part": "hat_rail_l",
    "cad_part": "hat_rail_l",
    "from_build": "mech_M17_dualcam",
@@ -283,12 +543,12 @@
    "support_mode": "none",
    "settings_from": "P9f_small",
    "nameKo": "HAT 레일 (왼쪽)",
-   "changeKo": "HAT 레일 왼쪽 · 오른쪽(데크 밑면 홈이 없어져 M16 레일보다 1.5 mm 낮음 - M16 레일은 쓰지 마세요), HAT 스페이서 4개(M16에서 새로 생김, hfb가 한 번도 없었음). 안테나 2개는 M14와 같아서 M14 P9m을 이미 뽑았다면 남습니다.",
+   "changeKo": "HAT 레일 왼쪽 · 오른쪽(데크 밑면 홈이 없어져 M16 레일보다 1.5 mm 낮음 - M16 레일은 쓰지 마세요), HAT 스페이서 4개, 안테나 2개, 허브 캡 받침 6개 · 덮개 6개(M16과 같은 모양, 예전과 같은 0.12 mm 레이어). 모두 채움 100 %, 지지대 없음, 바닥 보조물 없음.",
    "colour": "dark",
    "kept": false
   },
   {
-   "file": "stl/12_hat_rail_r.stl",
+   "file": "stl/22_hat_rail_r.stl",
    "part": "hat_rail_r",
    "cad_part": "hat_rail_r",
    "from_build": "mech_M17_dualcam",
@@ -309,12 +569,12 @@
    "support_mode": "none",
    "settings_from": "P9f_small",
    "nameKo": "HAT 레일 (오른쪽)",
-   "changeKo": "HAT 레일 왼쪽 · 오른쪽(데크 밑면 홈이 없어져 M16 레일보다 1.5 mm 낮음 - M16 레일은 쓰지 마세요), HAT 스페이서 4개(M16에서 새로 생김, hfb가 한 번도 없었음). 안테나 2개는 M14와 같아서 M14 P9m을 이미 뽑았다면 남습니다.",
+   "changeKo": "HAT 레일 왼쪽 · 오른쪽(데크 밑면 홈이 없어져 M16 레일보다 1.5 mm 낮음 - M16 레일은 쓰지 마세요), HAT 스페이서 4개, 안테나 2개, 허브 캡 받침 6개 · 덮개 6개(M16과 같은 모양, 예전과 같은 0.12 mm 레이어). 모두 채움 100 %, 지지대 없음, 바닥 보조물 없음.",
    "colour": "dark",
    "kept": false
   },
   {
-   "file": "stl/13_hat_spacers.stl",
+   "file": "stl/23_hat_spacers.stl",
    "part": "hat_spacers",
    "cad_part": "hat_spacers",
    "from_build": "mech_M17_dualcam",
@@ -335,12 +595,12 @@
    "support_mode": "none",
    "settings_from": "P9f_small",
    "nameKo": "HAT 스페이서 4개",
-   "changeKo": "HAT 레일 왼쪽 · 오른쪽(데크 밑면 홈이 없어져 M16 레일보다 1.5 mm 낮음 - M16 레일은 쓰지 마세요), HAT 스페이서 4개(M16에서 새로 생김, hfb가 한 번도 없었음). 안테나 2개는 M14와 같아서 M14 P9m을 이미 뽑았다면 남습니다.",
+   "changeKo": "M16과 같은 모양(바뀐 것 없음) - 전부 새로 뽑기 위해 P9g 판에 함께 넣었습니다.",
    "colour": "dark",
    "kept": false
   },
   {
-   "file": "stl/14_antennas.stl",
+   "file": "stl/24_antennas.stl",
    "part": "antennas",
    "cad_part": "antennas",
    "from_build": "mech_M17_dualcam",
@@ -361,177 +621,61 @@
    "support_mode": "none",
    "settings_from": "P9f_small",
    "nameKo": "안테나 (한 몸) 2개",
-   "changeKo": "HAT 레일 왼쪽 · 오른쪽(데크 밑면 홈이 없어져 M16 레일보다 1.5 mm 낮음 - M16 레일은 쓰지 마세요), HAT 스페이서 4개(M16에서 새로 생김, hfb가 한 번도 없었음). 안테나 2개는 M14와 같아서 M14 P9m을 이미 뽑았다면 남습니다.",
+   "changeKo": "M16과 같은 모양(바뀐 것 없음) - 전부 새로 뽑기 위해 P9g 판에 함께 넣었습니다.",
    "colour": "olive",
    "kept": false
   },
   {
-   "file": "kept/yoke.stl",
-   "part": "yoke",
-   "cad_part": "yoke",
-   "qty": 3,
-   "nameKo": "yoke",
-   "kept": true,
-   "colour": "cream",
-   "on_bed_mm": [
-    46.22,
-    26.01,
-    39.01
-   ]
-  },
-  {
-   "file": "kept/base_floor.stl",
-   "part": "base_floor",
-   "cad_part": "base_floor",
-   "qty": 1,
-   "nameKo": "바닥 트레이",
-   "kept": true,
-   "colour": "dark",
-   "on_bed_mm": [
-    117.62,
-    108.32,
-    46.02
-   ]
-  },
-  {
-   "file": "kept/battery_sled.stl",
-   "part": "battery_sled",
-   "cad_part": "battery_sled",
-   "qty": 1,
-   "nameKo": "battery_sled",
-   "kept": true,
-   "colour": "cream",
-   "on_bed_mm": [
-    116.81,
-    36.41,
-    33.61
-   ]
-  },
-  {
-   "file": "kept/door_latch.stl",
-   "part": "door_latch",
-   "cad_part": "door_latch",
-   "qty": 1,
-   "nameKo": "door_latch",
-   "kept": true,
-   "colour": "dark",
-   "on_bed_mm": [
-    2.81,
-    9.01,
-    23.51
-   ]
-  },
-  {
-   "file": "kept/base_front_panel.stl",
-   "part": "base_front_panel",
-   "cad_part": "base_front_panel",
-   "qty": 1,
-   "nameKo": "앞 패널",
-   "kept": true,
-   "colour": "black",
-   "on_bed_mm": [
-    92.02,
-    1.22,
-    46.02
-   ]
-  },
-  {
-   "file": "kept/base_shell_front.stl",
-   "part": "base_shell_front",
-   "cad_part": "base_shell_front",
-   "qty": 1,
-   "nameKo": "외피 앞쪽",
-   "kept": true,
-   "colour": "cream",
-   "on_bed_mm": [
-    120.06,
-    67.41,
-    77.55
-   ]
-  },
-  {
-   "file": "kept/turntable_ring.stl",
-   "part": "turntable_ring",
-   "cad_part": "turntable_ring",
-   "qty": 1,
-   "nameKo": "turntable_ring",
-   "kept": true,
-   "colour": "olive",
-   "on_bed_mm": [
-    58.02,
-    58.02,
-    4.02
-   ]
-  },
-  {
-   "file": "kept/pivot_seat.stl",
+   "file": "stl/25_pivot_seat.stl",
    "part": "pivot_seat",
    "cad_part": "pivot_seat",
+   "from_build": "mech_M17_dualcam",
    "qty": 6,
-   "nameKo": "허브 캡 받침 (6개)",
-   "kept": true,
-   "colour": "dark",
+   "plate": "P9g_small",
+   "changed_vs_M16": "same",
+   "print_aids": false,
+   "adhesion": "none",
    "on_bed_mm": [
-    3.31,
-    22.61,
-    22.61
-   ]
+    22.6,
+    22.6,
+    3.3
+   ],
+   "watertight": true,
+   "volume_cm3": 0.41,
+   "solid_mass_g": 0.5,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P9f_small",
+   "nameKo": "허브 캡 받침 (6개)",
+   "changeKo": "M16과 같은 모양(바뀐 것 없음) - 전부 새로 뽑기 위해 P9g 판에 함께 넣었습니다.",
+   "colour": "dark",
+   "kept": false
   },
   {
-   "file": "kept/pivot_cover.stl",
+   "file": "stl/26_pivot_cover.stl",
    "part": "pivot_cover",
    "cad_part": "pivot_cover",
+   "from_build": "mech_M17_dualcam",
    "qty": 6,
+   "plate": "P9g_small",
+   "changed_vs_M16": "same",
+   "print_aids": false,
+   "adhesion": "none",
+   "on_bed_mm": [
+    26.6,
+    26.6,
+    3.2
+   ],
+   "watertight": true,
+   "volume_cm3": 1.03,
+   "solid_mass_g": 1.3,
+   "supports": false,
+   "support_mode": "none",
+   "settings_from": "P9f_small",
    "nameKo": "허브 캡 덮개 (6개)",
-   "kept": true,
+   "changeKo": "M16과 같은 모양(바뀐 것 없음) - 전부 새로 뽑기 위해 P9g 판에 함께 넣었습니다.",
    "colour": "dark",
-   "on_bed_mm": [
-    3.25,
-    26.66,
-    26.68
-   ]
-  },
-  {
-   "file": "kept/head_strap.stl",
-   "part": "head_strap",
-   "cad_part": "head_strap",
-   "qty": 1,
-   "nameKo": "머리 윗판",
-   "kept": true,
-   "colour": "cream",
-   "on_bed_mm": [
-    30.02,
-    52.15,
-    37.0
-   ]
-  },
-  {
-   "file": "kept/head_ears.stl",
-   "part": "head_ears",
-   "cad_part": "head_ears",
-   "qty": 1,
-   "nameKo": "head_ears",
-   "kept": true,
-   "colour": "olive",
-   "on_bed_mm": [
-    53.72,
-    24.01,
-    24.02
-   ]
-  },
-  {
-   "file": "kept/joint_keeper.stl",
-   "part": "joint_keeper",
-   "cad_part": "joint_keeper",
-   "qty": 1,
-   "nameKo": "joint_keeper",
-   "kept": true,
-   "colour": "dark",
-   "on_bed_mm": [
-    33.3,
-    12.7,
-    6.4
-   ]
+   "kept": false
   }
  ]
 }

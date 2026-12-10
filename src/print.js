@@ -140,7 +140,7 @@ document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click'
   const nKept = KEPT.reduce((n, r) => n + r.qty, 0);
   $('#summary').innerHTML = `출력할 판 <b>${PLATES.length}개</b> · 조각 <b>${PLATES.reduce((n, p) => n + p.pieces.length, 0)}개</b> · `
     + `Cubicreator 예상 합계 <b>${tot.time_hm ? hm(tot.time_hm) : '–'} · ${tot.filament_g != null ? Math.round(tot.filament_g) : '–'} g</b> PLA<br>`
-    + `.hfb 파일 확인 <b>${npass} / ${PLATES.length} PASS</b> (설정값 · 저장 완결 · 판 하나만) · 이미 출력한 부품 <b>${nKept}개</b>(${KEPT.length}종)는 그대로`;
+    + `.hfb 파일 확인 <b>${npass} / ${PLATES.length} PASS</b> (설정값 · 저장 완결 · 판 하나만)` + (nKept ? ` · 이미 출력한 부품 <b>${nKept}개</b>(${KEPT.length}종)는 그대로` : ' · 로봇의 출력 부품 전부');
   const ul = $('#plates');
   for (const p of PLATES) {
     const ce = p.cubicreator_estimate || {}, ck = CHECK[p.plate] || {};
