@@ -1,4 +1,4 @@
-// Print tab, mech_M12_kit only (2026-12-08, owner: "출력도면 탭에 11도 있고 정작 3d 떠있는건 예전꺼고 이래서 헷갈려. 지금 부품기준으로
+// Print tab, mech_M14_pi5 only since 2026-12-10 (before: mech_M12_kit only, 2026-12-08, owner: "출력도면 탭에 11도 있고 정작 3d 떠있는건 예전꺼고 이래서 헷갈려. 지금 부품기준으로
 // 업데이트한 모델들만 남겨줘"). Two lists:
 //   - the ten Cubicon Single Plus plates to print (03_Print/mech_M12_kit_20261208): per plate its .hfb (saved from Cubicreator4, the only
 //     files the printer prints), the settings read back from inside that file (hfb_check.json), Cubicreator's own time / weight, what
@@ -9,7 +9,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 
-const REV = 'mech_M12_kit', ROOT = `assets/${REV}/print`;
+const REV = 'mech_M14_pi5', ROOT = `assets/${REV}/print`;
 const BED = [240, 190];
 // every part is printed in white PLA and painted afterwards; the colour is the one the CAD model gives the part (the 3D tab shows the same)
 const HEX = { cream: 0xdcd2b4, dark: 0x4a5050, olive: 0x6f8452, black: 0x161616, unpainted: 0xf4f4f0 };
@@ -108,7 +108,7 @@ function showPlate(p) {
 function showKept(r) {
   mark('kept-' + r.part);
   $('#pname').textContent = `이미 출력함 · ${r.nameKo}`;
-  $('#why').innerHTML = '<b>그대로</b>M11 때 출력한 부품을 M12에서도 그대로 씁니다. M12 CAD의 같은 부품과 형상이 같습니다(부피 · 겉넓이 · 관성 모멘트 비교). 다시 뽑을 필요가 없습니다.';
+  $('#why').innerHTML = '<b>그대로</b>M11 · M12 때 출력한 부품을 M14에서도 그대로 씁니다. M14 CAD의 같은 부품과 형상이 같습니다(부피 · 겉넓이 · 관성 모멘트 비교). 다시 뽑을 필요가 없습니다.';
   $('#facts').innerHTML = [
     ['수량', `${r.qty}개`],
     ['베드 위 크기', `${r.on_bed_mm.join(' × ')} mm`],

@@ -1,0 +1,247 @@
+{
+ "pack": "03_Print/mech_M14_pi5_20261210",
+ "all_pass": true,
+ "note": "settings read from the text inside each .hfb that Cubicreator4 wrote; the file format itself is Cubicon's and is not checked beyond its header tags",
+ "plates": [
+  {
+   "plate": "P1m_shell_front",
+   "file": "hfb/M14_P1m_shell_front.hfb",
+   "bytes": 7523678,
+   "sha256": "c1fa5c39ade5889fa90a316fdc0ea9f8f281b3966994ea655553f172dde6c744",
+   "header_tags": [
+    "HFE.02.02.00",
+    "HFH.04.02.00"
+   ],
+   "written_by": "Cubicreator4 v4.5.4",
+   "settings": {
+    "layer_height": "0.2",
+    "wall_line_count": "6",
+    "infill_sparse_density": "15",
+    "support_enable": "False",
+    "adhesion_type": "skirt",
+    "material_print_temperature": "210",
+    "material_bed_temperature": "65",
+    "machine_name": "Cubicon Single+"
+   },
+   "wanted": {
+    "layer_height": 0.2,
+    "wall_line_count": 6,
+    "infill_sparse_density": 15.0,
+    "support_enable": false,
+    "adhesion_type": "skirt"
+   },
+   "diffs": [],
+   "result": "PASS"
+  },
+  {
+   "plate": "P10m_shell_rear",
+   "file": "hfb/M14_P10m_shell_rear.hfb",
+   "bytes": 8009173,
+   "sha256": "1565fb041de65e541b36f8cdfddd5f3ed2e5b5c77b49198f49b0b4e0bcd157a3",
+   "header_tags": [
+    "HFE.02.02.00",
+    "HFH.04.02.00"
+   ],
+   "written_by": "Cubicreator4 v4.5.4",
+   "settings": {
+    "layer_height": "0.2",
+    "wall_line_count": "6",
+    "infill_sparse_density": "15",
+    "support_enable": "False",
+    "adhesion_type": "skirt",
+    "material_print_temperature": "210",
+    "material_bed_temperature": "65",
+    "machine_name": "Cubicon Single+"
+   },
+   "wanted": {
+    "layer_height": 0.2,
+    "wall_line_count": 6,
+    "infill_sparse_density": 15.0,
+    "support_enable": false,
+    "adhesion_type": "skirt"
+   },
+   "diffs": [],
+   "result": "PASS"
+  },
+  {
+   "plate": "P2m_base_floor",
+   "file": "hfb/M14_P2m_base_floor.hfb",
+   "bytes": 27303362,
+   "sha256": "fe4ab5e15868a8f50885c8142c4940db128d33700f040a9e855a631b6f211fe2",
+   "header_tags": [
+    "HFE.02.02.00",
+    "HFH.04.02.00"
+   ],
+   "written_by": "Cubicreator4 v4.5.4",
+   "settings": {
+    "layer_height": "0.2",
+    "wall_line_count": "4",
+    "infill_sparse_density": "30",
+    "support_enable": "False",
+    "adhesion_type": "skirt",
+    "material_print_temperature": "210",
+    "material_bed_temperature": "65",
+    "machine_name": "Cubicon Single+"
+   },
+   "wanted": {
+    "layer_height": 0.2,
+    "wall_line_count": 4,
+    "infill_sparse_density": 30.0,
+    "support_enable": false,
+    "adhesion_type": "skirt"
+   },
+   "diffs": [],
+   "result": "PASS"
+  },
+  {
+   "plate": "P3m_servo_deck",
+   "file": "hfb/M14_P3m_servo_deck.hfb",
+   "bytes": 8122644,
+   "sha256": "6f9aa02fbacb3b42138dba278f9ac443757eb3105756d06652c096aa13c1d74a",
+   "header_tags": [
+    "HFE.02.02.00",
+    "HFH.04.02.00"
+   ],
+   "written_by": "Cubicreator4 v4.5.4",
+   "settings": {
+    "layer_height": "0.2",
+    "wall_line_count": "5",
+    "infill_sparse_density": "40",
+    "support_enable": "False",
+    "adhesion_type": "skirt",
+    "material_print_temperature": "210",
+    "material_bed_temperature": "65",
+    "machine_name": "Cubicon Single+"
+   },
+   "wanted": {
+    "layer_height": 0.2,
+    "wall_line_count": 5,
+    "infill_sparse_density": 40.0,
+    "support_enable": false,
+    "adhesion_type": "skirt"
+   },
+   "diffs": [],
+   "result": "PASS"
+  },
+  {
+   "plate": "P4m_head_face",
+   "file": "hfb/M14_P4m_head_face.hfb",
+   "bytes": 3826249,
+   "sha256": "39ebbd6e48c0a23c262abd10401c16a1120f44f1954f83e2ac8c65c87fd9ea34",
+   "header_tags": [
+    "HFE.02.02.00",
+    "HFH.04.02.00"
+   ],
+   "written_by": "Cubicreator4 v4.5.4",
+   "settings": {
+    "layer_height": "0.2",
+    "wall_line_count": "4",
+    "infill_sparse_density": "20",
+    "support_enable": "False",
+    "adhesion_type": "skirt",
+    "material_print_temperature": "210",
+    "material_bed_temperature": "65",
+    "machine_name": "Cubicon Single+"
+   },
+   "wanted": {
+    "layer_height": 0.2,
+    "wall_line_count": 4,
+    "infill_sparse_density": 20.0,
+    "support_enable": false,
+    "adhesion_type": "skirt"
+   },
+   "diffs": [],
+   "result": "PASS"
+  },
+  {
+   "plate": "P5m_cradle",
+   "file": "hfb/M14_P5m_cradle.hfb",
+   "bytes": 4973499,
+   "sha256": "890638121f812d3ab916cb511314461c5100ef3482aacb24b6a9fe81ec44aecf",
+   "header_tags": [
+    "HFE.02.02.00",
+    "HFH.04.02.00"
+   ],
+   "written_by": "Cubicreator4 v4.5.4",
+   "settings": {
+    "layer_height": "0.2",
+    "wall_line_count": "5",
+    "infill_sparse_density": "60",
+    "support_enable": "True",
+    "adhesion_type": "brim",
+    "material_print_temperature": "210",
+    "material_bed_temperature": "65",
+    "machine_name": "Cubicon Single+"
+   },
+   "wanted": {
+    "layer_height": 0.2,
+    "wall_line_count": 5,
+    "infill_sparse_density": 60.0,
+    "support_enable": true,
+    "adhesion_type": "brim"
+   },
+   "diffs": [],
+   "result": "PASS"
+  },
+  {
+   "plate": "P8m_flat",
+   "file": "hfb/M14_P8m_flat.hfb",
+   "bytes": 2205815,
+   "sha256": "14f18d9732a97ca98b6a8c6d22014af493b4b342d5c3d3671584be2906f0618c",
+   "header_tags": [
+    "HFE.02.02.00",
+    "HFH.04.02.00"
+   ],
+   "written_by": "Cubicreator4 v4.5.4",
+   "settings": {
+    "layer_height": "0.2",
+    "wall_line_count": "4",
+    "infill_sparse_density": "100",
+    "support_enable": "False",
+    "adhesion_type": "skirt",
+    "material_print_temperature": "210",
+    "material_bed_temperature": "65",
+    "machine_name": "Cubicon Single+"
+   },
+   "wanted": {
+    "layer_height": 0.2,
+    "wall_line_count": 4,
+    "infill_sparse_density": 100.0,
+    "support_enable": false,
+    "adhesion_type": "skirt"
+   },
+   "diffs": [],
+   "result": "PASS"
+  },
+  {
+   "plate": "P9m_small",
+   "file": "hfb/M14_P9m_small.hfb",
+   "bytes": 5194833,
+   "sha256": "4e7f4d8e555238076b948e817622f0b8f48b427f1ffd5997074b911591e90105",
+   "header_tags": [
+    "HFE.02.02.00",
+    "HFH.04.02.00"
+   ],
+   "written_by": "Cubicreator4 v4.5.4",
+   "settings": {
+    "layer_height": "0.12",
+    "wall_line_count": "4",
+    "infill_sparse_density": "100",
+    "support_enable": "False",
+    "adhesion_type": "brim",
+    "material_print_temperature": "210",
+    "material_bed_temperature": "65",
+    "machine_name": "Cubicon Single+"
+   },
+   "wanted": {
+    "layer_height": 0.12,
+    "wall_line_count": 4,
+    "infill_sparse_density": 100.0,
+    "support_enable": false,
+    "adhesion_type": "brim"
+   },
+   "diffs": [],
+   "result": "PASS"
+  }
+ ]
+}

@@ -641,8 +641,8 @@ ol.dev li { margin: 8px 0; line-height: 1.6; }
   setLang(saved === 'en' ? 'en' : 'ko');
   document.querySelectorAll('.lang button').forEach(b => { b.onclick = () => setLang(b.dataset.lang); });
 
-  // live twin demo - on the current robot only (2026-12-08: the skins' models are off the site; both cues pass check_motions on mech_M12_kit)
-  document.querySelectorAll('.frame iframe').forEach(f => { f.src = `index.html?rev=mech_M12_kit&motion=${f.dataset.motion}&ui=0&axes=0&play=1`; });
+  // live twin demo - on the current robot only (2026-12-08: the skins' models are off the site; both cues pass check_motions on mech_M12_kit; 2026-12-10: on mech_M14_pi5)
+  document.querySelectorAll('.frame iframe').forEach(f => { f.src = `index.html?rev=mech_M14_pi5&motion=${f.dataset.motion}&ui=0&axes=0&play=1`; });
 
   // stimuli lightbox
   const lb = document.getElementById('lightbox');
@@ -734,35 +734,43 @@ ol.dev li { margin: 8px 0; line-height: 1.6; }
 <div id="infoOverlay" class="overlay" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
     <div class="sheet-hd"><h2 id="infoTitle">기준 부품 · 전원 안내</h2><button type="button" class="close" data-close="infoOverlay" aria-label="닫기">✕</button></div>
-    <p>이 사이트의 3D 모델 · 출력 도면 · 조립 설명서는 모두 <b>M12</b>(2026-12-08) 하나를 기준으로 합니다.</p>
-    <h3>M12 — 받은 키트와 가진 부품만으로</h3>
+    <p>이 사이트의 3D 모델 · 출력 도면 · 조립 설명서는 모두 <b>M14</b>(2026-12-10) 하나를 기준으로 합니다.</p>
+    <h3>M14 — M12 키트 + 새로 받은 Pi 5 · AI HAT+ · Camera Module 3 Wide</h3>
     <ul>
-      <li><b>쓰는 것</b>: 디바이스마트 키트(나사 · 육각 렌치 · PH0 드라이버 · 실리콘 고무발 · 벨크로 타이 · 열수축 튜브 · LB-012 · 점퍼 · OV9726 카메라 · USB 연장 · 업앵글 어댑터)와 이미 가진 2XL430 4개 + X3P 케이블, OpenCR, <b>Raspberry Pi 3 B+</b>, Waveshare 1.9인치 디스플레이, 12 V 어댑터, 충전기. <b>접착제 · 납땜 · 테이프 · 케이블 타이 · 스탠드오프 없음</b>.</li>
-      <li><b>구멍 두 종류</b>: 통과 구멍은 나사가 쑥 들어가는 것이 맞습니다(나사는 서보 · 디스플레이의 금속 나사산에 물림). <b>파일럿 구멍</b>은 나사가 플라스틱을 깎으며 들어가는 구멍으로 M2 Ø 1.4 · M2.5 Ø 1.9 · M3 Ø 2.4입니다. 플라스틱에 직접 박히는 나사 44개 모두 3 mm 이상 물리고 끝이 구멍 바닥에 닿지 않습니다(CAD 계산). 크기는 임시값이라 <b>파일럿 게이지(P0k)</b>를 먼저 뽑아 키트 나사로 시험합니다.</li>
-      <li><b>없는 부품 대신 출력 부품</b>: 황동 스탠드오프 → Pi 기둥 4개, 스모크 아크릴 + 마스크 + 폼 → 얼굴 판(렌즈 통 일체), 접착하던 안테나 → 한 몸 안테나를 윗판 밑에서 M2x6 하나로, 케이블 타이 → 눌러 끼우는 클립과 벨크로 조각.</li>
-      <li><b>모터 허브 캡</b>: 요크 다리의 힌지 나사 3개 밑에 0.8 mm 받침을 깔아 나사로 고정하고, 덮개는 귀처럼 90° 돌려 끼웁니다. 압입 · 접착 없음. 받침 두께만큼 나사가 혼에 덜 들어갑니다(약 2.1 mm, 금속 최소 1.5 mm 이상).</li>
-      <li><b>배선 먼저</b>: 커넥터는 덮이기 전에 꽂습니다. OpenCR 4곳을 먼저, Pi는 책상 위에서 다 꽂고 데크 밑에, 서보 P2 · P3 · P4는 책상 위에서 X3P 두 개를 꽂고 요크에. 손가락 통로 검사(단순 모형)로 20/20.</li>
-      <li><b>출력</b>: 다시 뽑을 판 10개(파일럿 게이지 포함, .hfb는 출력 도면 탭). 서보 데크 · 요크 3 · 배터리 슬레드 · 문 버튼 · 앞 패널 · 케이블 부싱 · 턴테이블 링 · 디스플레이 프레임 · 귀 2 · 이음부 보관대는 M11 때 출력한 것을 그대로 씁니다(형상 같음 확인).</li>
+      <li><b>쓰는 것</b>: 디바이스마트 키트(나사 · 육각 렌치 · PH0 드라이버 · 실리콘 고무발 · 벨크로 타이 · 열수축 튜브 · LB-012 · 점퍼)와 이미 가진 2XL430 4개 + X3P 케이블, OpenCR, Waveshare 1.9인치 디스플레이, 12 V 어댑터, 충전기, 그리고 12월 10일에 받은 <b>Raspberry Pi 5 8GB</b>, <b>AI HAT+ 13 TOPS</b>(Hailo-8L), <b>Camera Module 3 Wide</b>. <b>접착제 · 납땜 · 테이프 · 케이블 타이 · 압입 없음</b>: 키트 나사, AI HAT+ 상자의 나사 · 스페이서, 출력 부품끼리의 홈 · 걸림으로만 고정합니다.</li>
+      <li><b>쓰지 않는 것</b>: OV9726 USB 카메라, 상향꺾임 연장젠더 [BT673](USB 카메라가 없어졌고, 부품 면이 위인 Pi 5에서는 구멍이 바닥을 봄), Raspberry Pi 3 B+. 여분으로 보관하세요.</li>
+      <li><b>나사 구멍</b>: 나사가 플라스틱에 스스로 나사산을 내는 구멍은 모두 <b>그 나사의 골지름</b>(M2 Ø 1.6 · M2.5 Ø 2.05 · M3 Ø 2.5)입니다. 나사산 시작 전까지 쑥 들어가고, 돌리면 나머지가 들어갑니다. 35곳을 만든 STL에서 다시 쟀고, 나사 73개 모두 자리 · 물림 · 렌치 길을 CAD로 확인했습니다(문제 0). 나사가 금속 나사산(서보 · 보드 · 황동 스페이서)에 물리는 통과 구멍은 헐겁게 그대로입니다.</li>
+      <li><b>바닥 스택</b>: OpenCR 위에 Pi 5 + AI HAT+(상자의 M2.5 × 16 mm 암-암 스페이서 4개)를 데크 밑에 매답니다. 출력한 HAT 레일 두 개가 데크 밑면 1.5 mm 홈에 끼워지고, 데크 위에서 렌치볼트 3개(레일)와 4개(HAT → 스페이서, Ø 4.9 깊은 구멍)로 조입니다. P1을 데크에 먼저 달고 레일을 답니다(레일이 P1 아래 나사 두 개를 덮음).</li>
+      <li><b>USB 방향</b>: Pi 5의 USB · 이더넷 끝은 오른쪽(OpenCR의 micro-USB 쪽)을 봅니다. OpenCR ↔ Pi는 M12처럼 양끝 90° USB 케이블이 Pi 앞쪽 USB 아래 칸으로.</li>
+      <li><b>배선 먼저</b>: OpenCR 4곳을 먼저, Pi 스택은 책상 위에서 리본 · 점퍼를 다 꽂고 데크 밑에, 서보 P2 · P3 · P4는 책상 위에서 X3P 두 개를 꽂고 요크에. 손가락 통로 검사(단순 모형)로 19/19. 외피 두 쪽은 맨 마지막.</li>
+      <li><b>출력</b>: 다시 뽑을 판 8개(.hfb는 출력 도면 탭). 요크 3 · 배터리 슬레드 · 문 버튼 · 앞 패널 · 턴테이블 링 · 디스플레이 프레임 · 귀 2 · 이음부 보관대 · 머리 윗판 · 허브 캡 받침 6 · 덮개 6은 M11 · M12 때 출력한 것을 그대로 씁니다(형상 같음 확인).</li>
+    </ul>
+    <h3>사야 할 것</h3>
+    <ul>
+      <li><b>Raspberry Pi 5 카메라 케이블 500 mm</b>(22핀 0.5 mm → 15핀 1 mm, 카메라용): 상자의 200 mm는 Pi 5용이 맞지만 Pi(바닥)에서 카메라(머리)까지 관절을 끝까지 돌리면 44.1 cm가 필요합니다. 국내(디바이스마트)는 300 mm까지라 해외(Waveshare · Adafruit · SparkFun 등)에서 구해야 합니다.</li>
+      <li><b>긴 핀 2×20 스태킹 헤더</b>(핀이 몸체 위로 13.3 mm 이상, 예: 몸체 9 + 핀 14.5 mm): AI HAT+ 상자의 16 mm 헤더는 핀이 HAT 윗면과 거의 같은 높이에서 끝나 점퍼를 꽂을 수 없습니다.</li>
     </ul>
     <h3>전원</h3>
     <dl>
       <dt>배터리</dt>
-      <dd><b>LB-012 리튬폴리머 11.1 V 1800 mAh</b>(키트)를 OpenCR 배터리 단자에 바로 꽂습니다(연장 케이블 · XT60 · 납땜 없음). 배터리 칸 벽과 문이 팩을 잡습니다. 2XL430-W250의 입력 범위는 6.5–12.0 V이고 완충 직후는 12.6 V라 표기 상한보다 조금 높으니, 첫 충전 뒤 서보 상태를 확인하세요.</dd>
+      <dd><b>LB-012 리튬폴리머 11.1 V 1800 mAh</b>(키트)를 OpenCR 배터리 단자에 바로 꽂습니다. 배터리 칸 벽과 문이 팩을 잡습니다. 2XL430-W250의 입력 범위는 6.5–12.0 V이고 완충 직후는 12.6 V라 표기 상한보다 조금 높으니, 첫 충전 뒤 서보 상태를 확인하세요.</dd>
       <dt>어댑터</dt>
-      <dd><b>12 V 5 A 어댑터</b>는 쓸 때만 왼쪽 벽 DC 잭(OpenCR 자체 잭)에 밖에서 꽂습니다. ROBOTIS 매뉴얼에 따르면 OpenCR은 어댑터와 배터리 사이를 전환합니다. 꽂기 전에 전원 스위치를 끄세요. 둘을 함께 꽂았을 때의 동작은 실물에서 확인이 필요합니다.</dd>
+      <dd><b>12 V 5 A 어댑터</b>는 쓸 때만 왼쪽 벽 DC 잭(OpenCR 자체 잭)에 밖에서 꽂습니다. 꽂기 전에 전원 스위치를 끄세요.</dd>
+      <dt>Pi 5 전원</dt>
+      <dd>OpenCR의 5 V 출력(ROBOTIS 매뉴얼: 최대 4 A)에서 리드로 AI HAT+ 통과 핀 2 · 4번(5 V) · 6번(GND)에. Raspberry Pi 문서는 Pi 5에 5 V 5 A를 권하고, 공식 전원이 아니면 USB 출력이 600 mA로 제한된다고 합니다. AI HAT+의 소비 전력은 공식 문서에 없습니다. GPIO 5 V로 넣는 전원이 Pi 5 + AI HAT+ + 디스플레이를 버티는지는 <b>실물에서 확인</b>해야 합니다.</dd>
       <dt>충전</dt>
       <dd>문 쪽 밸런스 플러그로 충전기(YT-0003S)에 연결합니다.</dd>
-      <dt>Pi 전원</dt>
-      <dd><b>정해지지 않음</b>: 키트에 OpenCR → Pi 5 V 리드가 없습니다. (가) OpenCR의 5 V · GND 헤더에서 점퍼 두 쌍으로 Pi 2/4번 · 6/9번 핀 — ROBOTIS 핀맵과 전류 한도를 아직 확인하지 않음, (나) 책상에서 쓸 때 Pi의 micro-USB에 휴대폰 충전기. 어느 쪽이 있는지 알려 주세요.</dd>
     </dl>
     <h3>모델링 기준 부품</h3>
     <dl>
-      <dt>디스플레이</dt>
-      <dd><b>Waveshare 1.9인치</b> 170 × 320 IPS 모듈. 뒷면 황동 스터드 4개에 디스플레이 프레임을 스텐 둥근머리 십자볼트 M2x3으로 조이고, 프레임을 카메라 받침의 기둥 4개에 끼웁니다. 동봉 케이블(20 cm)에 수-암 점퍼 8가닥을 이어 Pi 핀으로: VCC 17, RST 18, DIN 19, GND 20, DC 22, CLK 23, CS 24, BL 12. 이음부 8쌍은 출력한 이음부 보관대에 담고 벨크로 조각으로 닫습니다.</dd>
+      <dt>Pi 5 · AI HAT+</dt>
+      <dd>Raspberry Pi 5 기계 도면(외형 · 구멍 · 커넥터), AI HAT+ 기계 도면(65 × 56.5, PCIe 홈 5 × 18, 카메라 홈 10 × 16, Hailo 17 × 17), 스페이서 M2.5 × 16 mm 암-암(Sixfab 설명서 · Mehatronika 리뷰). 부품 높이 가운데 도면에 없는 것은 일반값입니다.</dd>
       <dt>카메라</dt>
-      <dd>디바이스마트 <b>OV9726 USB 카메라 모듈</b>(1MP 720P 42도, 기판 30 × 25 mm, 판매처 도면). 받침의 기둥 4개에 둥근머리 십자볼트 (니켈) M2x8 4개(약 7 mm 물림). 케이블은 받침판 왼쪽 아래 홈 → 왼쪽 어깨 클립 → 척추 → Pi 뒤쪽 USB의 업앵글 어댑터. 케이블이 짧으면 USB 연장 50 cm를 씁니다.</dd>
+      <dd>Raspberry Pi <b>Camera Module 3 Wide</b>(도면: 기판 25 × 23.862, 구멍 Ø 2.2, 렌즈 통 Ø 6.95). 받침의 기둥 4개에 스텐 유두머리 렌치볼트 M2x6 4개, 렌즈 통이 얼굴 판의 Ø 7.4 구멍에 들어가 판을 잡습니다. 리본은 받침판 슬롯 → 어깨 → 척추 → 데크의 리본 구멍 → HAT 위 → Pi 5의 카메라 커넥터.</dd>
+      <dt>디스플레이</dt>
+      <dd><b>Waveshare 1.9인치</b> 170 × 320 IPS 모듈. 동봉 케이블에 수-암 점퍼 8가닥을 이어 AI HAT+ 통과 핀으로: VCC 17, RST 18, DIN 19, GND 20, DC 22, CLK 23, CS 24, BL 12. 이음부 8쌍은 이음부 보관대에 담고 벨크로 조각으로 닫습니다.</dd>
       <dt>제어 · 모터</dt>
-      <dd>ROBOTIS OpenCR 1.0(공식 RevH STEP; micro-USB는 STEP에 없어 핀맵 사진으로 배치) + Raspberry Pi 3 Model B+(공식 도면 RP-008336-DS-1, 높이는 일반값). DYNAMIXEL 2XL430-W250-T 4개 = 관절 6개(공식 STEP), 서보마다 들어 있는 X3P 180 mm 4개로 데이지 체인.</dd>
+      <dd>ROBOTIS OpenCR 1.0(공식 RevH STEP) + Raspberry Pi 5 + AI HAT+. DYNAMIXEL 2XL430-W250-T 4개 = 관절 6개(공식 STEP), 서보마다 들어 있는 X3P 180 mm 4개로 데이지 체인.</dd>
     </dl>
     <h3>색</h3>
     <ul>
@@ -771,10 +779,10 @@ ol.dev li { margin: 8px 0; line-height: 1.6; }
     <h3>아직 확인하지 않은 것</h3>
     <ul>
       <li>실물 출력 · 조립 · 배선 · 발열은 아직 없습니다. 위의 검사는 모두 CAD 계산입니다.</li>
-      <li>파일럿 게이지 결과, Pi 5 V 전원(위), OpenCR ↔ Pi USB 케이블(micro-USB ↔ USB-A, 옆 공간이 약 8 mm라 90° 플러그로 그림), 고무발 접착면과 크기, 점퍼 길이(머리까지 25 cm 이상 필요), 카메라 케이블 길이(판매처 미공개).</li>
+      <li>OpenCR 5 V로 Pi 5 + AI HAT+를 켜는 것(위), 카메라 리본이 관절을 반복해서 지날 때의 수명, 방열판 없는 Hailo 칩의 온도(데크까지 3 mm 열림), 긴 핀 헤더와 500 mm 리본(구매 전).</li>
     </ul>
     <h3>이전 모델</h3>
-    <p>M9 ~ M11e, RC3, 캐릭터 외형, 책벌레 모델은 2026-12-08부터 사이트에서 내렸습니다(부품 기준이 달라 헷갈리지 않게). 프로젝트 파일과 공개 저장소의 기록에는 남아 있습니다.</p>
+    <p>M12 이전 모델(M9 ~ M12, RC3, 캐릭터 외형, 책벌레)은 사이트에서 내렸습니다(부품 기준이 달라 헷갈리지 않게). 프로젝트 파일과 공개 저장소의 기록에는 남아 있습니다.</p>
   </div>
 </div>
 
